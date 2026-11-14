@@ -29,3 +29,19 @@ El reto se gana prediciendo el vuelo lo más cerca posible del real con el altí
 - Trabajo por fases (A setup, B header+hero+resultados, C resto de secciones, D pulido/README/build). Esperar confirmación entre fases; proponer 2 direcciones visuales antes de la Fase B.
 - Commit al terminar cada fase, con mensajes claros en español.
 - Comandos: `npm run dev`, `npm run build`, `npm run preview`.
+
+## Estado del proyecto (actualizado 2026-11-13)
+- Fases A a D completadas: setup, hero y resultados, resto de secciones, pulido. Lighthouse 91–100 en todo.
+- Repo público: https://github.com/jsandoval-08/proxima-centauri (rama `main`).
+- En línea: https://jsandoval-08.github.io/proxima-centauri/ . Cada push a `main` despliega solo con `.github/workflows/deploy.yml`.
+- Pendientes:
+  - Dominio real del profesor: compilar con `SITE=https://midominio.mx` y sin `BASE_PATH` (ver README) y actualizar `sitio.url` en `src/data/mision.json`.
+  - Reemplazar la curva predicha (`prediccion.curva`, hoy estimada con una parábola) por la salida del modelo final de MATLAB.
+  - Tras el lanzamiento: llenar `real`, `lanzamiento` y `puntos_vuelo` en `mision.json`, y verificar visualmente el error % y los puntos reales con datos de verdad.
+  - Actualizar estados de la bitácora conforme avancen las fases (hoy: Fase 1 completada; Fases 2 y 3 en curso).
+  - Fotos del equipo: ruta en `foto` y archivo en `public/`.
+- Decisiones ya confirmadas por el equipo:
+  - Dirección visual: "Centro de control" con toques de "Órbita profunda".
+  - Simplificaciones del modelo MATLAB: movimiento vertical, densidad y Cd constantes, curva de empuje aproximada, masa constante y arrastre lineal en el paracaídas.
+  - El logo oficial va sin margen blanco exterior.
+- Notas técnicas: en Windows, al probar `BASE_PATH=/x/` desde Git Bash anteponer `MSYS_NO_PATHCONV=1`. La imagen Open Graph se regenera con `node scripts/og.mjs`.
