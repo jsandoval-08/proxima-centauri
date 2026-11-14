@@ -4,28 +4,37 @@
     "titulo": "Próxima Centauri · Rocket Tec Sinaloa 2026",
     "descripcion": "Landing del cohete del equipo Próxima Centauri para el reto Rocket Tec Sinaloa 2026, Tec de Monterrey, Campus Sinaloa.",
     "url": "https://dominio-por-confirmar.example",
+    "equipo": { "numero": "03", "grupo": "3" },
     "mision": "Predecir el vuelo con la mayor precisión posible y recuperar el altímetro intacto."
   },
   "lanzamiento": {
     "estado": "pendiente",
-    "fecha": null,
+    "fecha": "2026-12-02",
+    "objetivo": "2026-12-02T07:00:00-07:00",
+    "hora_texto": "7:00 a. m. · hora de Culiacán",
     "_estados_validos": ["pendiente", "completado"]
   },
   "cohete": {
     "largo_cm": 35.7,
     "diametro_mm": 26,
-    "masa_despegue_g": 65,
+    "masa_despegue_g": 50.5,
+    "masa_rango_g": { "min": 49, "max": 55 },
+    "estabilidad": { "cg_cm": 19.3, "cp_min_cm": 24.3, "cp_max_cm": 25.4, "margen_calibres": 2.1, "meta_calibres": 2 },
+    "aletas": { "version": "v2", "cantidad": 4, "forma": "trapezoidales", "hoja_mm": [36, 15, 18, 18], "material": "PLA aéreo" },
     "motor": {
       "modelo": "Estes A10-3T",
-      "impulso_ns": 2.5,
-      "empuje_pico_n": 13,
-      "quemado_s": 0.8,
-      "retardo_s": 3
+      "impulso_ns": 1.97,
+      "empuje_pico_n": 13.35,
+      "quemado_s": 1.03,
+      "eyeccion_s": 4.04,
+      "medido_con": "PASCO"
     },
     "altimetro": "Estes (registra altura máxima)",
     "recuperacion": {
       "descripcion": "Solo la ojiva con el altímetro baja en paracaídas; el cuerpo cae libre.",
-      "paracaidas": "Hexagonal de Mylar de 26.5 cm con spill hole"
+      "paracaidas": "Hexagonal de Mylar de 26.5 cm con spill hole",
+      "paracaidas_g": 5,
+      "paracaidas_estado": "Definido, 5 g con hilos"
     }
   },
   "variables": [
@@ -37,15 +46,22 @@
   ],
   "prediccion": {
     "tolerancia_motor_pct": 10,
-    "apogeo": { "min": 56, "max": 58, "central": 57, "estimado": false },
-    "tiempo_apogeo": { "min": 3.5, "max": 3.6, "central": 3.55, "estimado": false },
-    "tiempo_eyeccion": { "min": 3.8, "max": 3.8, "central": 3.8, "estimado": false },
+    "etiqueta": "PREDICCIÓN FINAL EXPERIMENTAL",
+    "aclaracion": "Mejor estimación actual; se afina con las masas reales de las piezas.",
+    "escenarios": [
+      { "pla_pct": 65, "apogeo_m": 49 },
+      { "pla_pct": 55, "apogeo_m": 54 },
+      { "pla_pct": 50, "apogeo_m": 57 }
+    ],
+    "apogeo": { "min": 49, "max": 57, "central": 54, "estimado": true },
+    "tiempo_apogeo": { "min": 3.5, "max": 3.6, "central": 3.55, "estimado": true },
+    "tiempo_eyeccion": { "min": 4.04, "max": 4.04, "central": 4.04, "estimado": false },
     "velocidad_descenso": { "min": 4, "max": 4, "central": 4, "estimado": true },
     "tiempo_total": { "min": 18, "max": 18, "central": 18, "estimado": true },
     "curva": {
       "estimado": true,
       "unidades": { "t": "s", "h": "m" },
-      "puntos": [[0,0],[0.5,14.9],[1,27.6],[1.5,38],[2,46.1],[2.5,52],[3,55.6],[3.5,57],[4,55.9],[4.5,53.9],[5,51.9],[5.5,49.9],[6,47.9],[6.5,45.9],[7,43.9],[7.5,41.9],[8,39.9],[8.5,37.9],[9,35.9],[9.5,33.9],[10,31.9],[10.5,29.9],[11,27.9],[11.5,25.9],[12,23.9],[12.5,21.9],[13,19.9],[13.5,17.9],[14,15.9],[14.5,13.9],[15,11.9],[15.5,9.9],[16,7.9],[16.5,5.9],[17,3.9],[17.5,1.9],[18,0]]
+      "puntos": [[0,0],[0.5,14.1],[1,26.1],[1.5,36],[2,43.7],[2.5,49.3],[3,52.7],[3.5,54],[4,53],[4.5,51.1],[5,49.2],[5.5,47.3],[6,45.4],[6.5,43.5],[7,41.6],[7.5,39.7],[8,37.8],[8.5,35.9],[9,34],[9.5,32.1],[10,30.2],[10.5,28.3],[11,26.4],[11.5,24.5],[12,22.6],[12.5,20.7],[13,18.9],[13.5,17],[14,15.1],[14.5,13.2],[15,11.3],[15.5,9.4],[16,7.5],[16.5,5.6],[17,3.7],[17.5,1.8],[18,0]]
     }
   },
   "real": {
@@ -54,6 +70,7 @@
     "tiempo_eyeccion": null,
     "velocidad_descenso": null,
     "tiempo_total": null,
+    "masa_g": null,
     "altimetro": null,
     "_altimetro_valores": ["intacto", "dañado", null],
     "puntos_vuelo": []
@@ -65,7 +82,14 @@
     { "fase": "4", "titulo": "Calibración con caídas desde 12 m", "estado": "pendiente", "detalle": null },
     { "fase": "5", "titulo": "Integración", "estado": "pendiente", "detalle": null },
     { "fase": "6", "titulo": "Modelo final", "estado": "pendiente", "detalle": null },
-    { "fase": "L", "titulo": "Lanzamiento", "estado": "pendiente", "detalle": null }
+    { "fase": "L", "titulo": "Lanzamiento", "estado": "pendiente", "detalle": "Miércoles 2 de diciembre de 2026, 7:00 a. m. (hora de Culiacán)" }
+  ],
+  "pruebas": [
+    {
+      "fecha": "2026-11-13",
+      "titulo": "Vuelo de prueba extra",
+      "detalle": "Motor regalado, sin aletas ni altímetro. Inestable (margen ≈ −6 calibres): se volteó a los 0.3 s y llegó a ~8 m de apogeo. Sirvió para validar el arranque del modelo; no cambia la predicción. Se confirmó que el sistema de hilos y la separación de la ojiva funcionan. El paracaídas provisional se quemó por falta de wadding y cinta de aluminio."
+    }
   ],
   "_bitacora_estados_validos": ["completada", "en_curso", "pendiente"],
   "equipo": [

@@ -1,0 +1,36 @@
+---
+const { objetivo, fecha, hora } = Astro.props;
+const unidades = ['Días', 'Horas', 'Min', 'Seg'];
+---
+<div class="cuenta" data-objetivo={objetivo}>
+  <p class="etiqueta" style="margin:0 0 10px" id="cuenta-t">Cuenta regresiva al lanzamiento final</p>
+  <div class="cuenta__grid" role="timer" aria-labelledby="cuenta-t" data-grid>
+    {unidades.map((u) => (
+      <div class="cuenta__c"><span class="cuenta__v" data-u={u}>--</span><span class="cuenta__l">{u}</span></div>
+    ))}
+  </div>
+  <p class="cuenta__fin" data-fin hidden>LANZAMIENTO</p>
+  <p class="nota cuenta__nota">{fecha} · {hora}</p>
+</div>
+<script>
+  const raiz = document.querySelector('.cuenta');
+  if (raiz) {
+    const meta = new Date(raiz.dataset.objetivo).getTime();
+    const vals = [...raiz.querySelectorAll('[data-u]')];
+    const grid = raiz.querySelector('[data-grid]');
+    const fin = raiz.querySelector('[data-fin]');
+    const p2 = (n) => String(n).padStart(2, '0');
+    let id;
+    const tic = () => {
+      const s = Math.max(0, Math.floor((meta - Date.now()) / 1000));
+      if (s === 0) {
+        grid.hidden = true; fin.hidden = false;
+        clearInterval(id);
+        return;
+      }
+      const v = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
+      vals.forEach((el, i) => { el.textContent = p2(v[i]); });
+    };
+    if (!Number.isNaN(meta)) { tic(); id = setInterval(tic, 1000); }
+  }
+</script>

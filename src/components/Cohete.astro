@@ -9,13 +9,15 @@ const fmt = (n, d = 0) => n.toLocaleString('es-MX', { minimumFractionDigits: d, 
 const dims = [
   { n: 'Largo con motor', v: c.largo_cm, d: 1, u: 'cm', pre: '~' },
   { n: 'Diámetro', v: c.diametro_mm, d: 0, u: 'mm', pre: 'Ø ' },
-  { n: 'Masa al despegue', v: c.masa_despegue_g, d: 0, u: 'g', pre: '~' },
+  { n: 'Masa al despegue', v: c.masa_despegue_g, d: 1, u: 'g', pre: '~' },
 ];
+const e = c.estabilidad;
+const al = c.aletas;
 const motor = [
-  { n: 'Impulso total', v: m.impulso_ns, d: 1, u: 'N·s' },
-  { n: 'Empuje pico', v: m.empuje_pico_n, d: 0, u: 'N' },
-  { n: 'Tiempo de quemado', v: m.quemado_s, d: 1, u: 's' },
-  { n: 'Retardo', v: m.retardo_s, d: 0, u: 's' },
+  { n: 'Impulso total', v: m.impulso_ns, d: 2, u: 'N·s' },
+  { n: 'Empuje pico', v: m.empuje_pico_n, d: 2, u: 'N' },
+  { n: 'Tiempo de quemado', v: m.quemado_s, d: 2, u: 's' },
+  { n: 'Eyección', v: m.eyeccion_s, d: 2, u: 's' },
 ];
 
 // Esquema lineal: 480 px = largo del cohete
@@ -56,12 +58,28 @@ const px = 480 / L;
       </article>
 
       <article class="hud tarjeta reveal">
-        <p class="etiqueta">Motor · {m.modelo}</p>
+        <p class="etiqueta">Motor · {m.modelo} · medido con {m.medido_con}</p>
         <dl class="dl">
           {motor.map((x) => (
             <div><dt>{x.n}</dt><dd><span data-cuenta={x.v} data-dec={x.d}>{fmt(x.v, x.d)}</span><small>{x.u}</small></dd></div>
           ))}
         </dl>
+      </article>
+
+      <article class="hud tarjeta reveal">
+        <p class="etiqueta">Estabilidad</p>
+        <dl class="dl">
+          <div><dt>CG desde la punta</dt><dd><span>≈ {fmt(e.cg_cm, 1)}</span><small>cm</small></dd></div>
+          <div><dt>CP desde la punta</dt><dd><span>≈ {fmt(e.cp_min_cm, 1)}–{fmt(e.cp_max_cm, 1)}</span><small>cm</small></dd></div>
+          <div><dt>Margen de estabilidad</dt><dd><span>≈ {fmt(e.margen_calibres, 1)}</span><small>calibres</small></dd></div>
+        </dl>
+        <p class="nota">Meta del profesor: ~{e.meta_calibres} calibres.</p>
+      </article>
+
+      <article class="hud tarjeta reveal">
+        <p class="etiqueta">Aletas · diseño {al.version}</p>
+        <h3>{al.cantidad} aletas {al.forma}</h3>
+        <p>Hoja de {al.hoja_mm.join(' / ')} mm. Todo el cohete se reimprime en {al.material}.</p>
       </article>
 
       <article class="hud tarjeta reveal">
@@ -74,6 +92,7 @@ const px = 480 / L;
         <p class="etiqueta">Recuperación</p>
         <h3>Solo baja la ojiva</h3>
         <p>La ojiva con el altímetro desciende en un paracaídas {c.recuperacion.paracaidas.toLowerCase()}. El cuerpo cae libre.</p>
+        <p class="nota">{c.recuperacion.paracaidas_estado}.</p>
       </article>
     </div>
   </div>

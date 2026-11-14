@@ -34,6 +34,7 @@ El reto se gana prediciendo el vuelo lo más cerca posible del real con el altí
 - Fases A a D completadas: setup, hero y resultados, resto de secciones, pulido. Lighthouse 91–100 en todo.
 - Repo público: https://github.com/jsandoval-08/proxima-centauri (rama `main`).
 - En línea: https://jsandoval-08.github.io/proxima-centauri/ . Cada push a `main` despliega solo con `.github/workflows/deploy.yml`.
+- Actualización 13 nov 2026: cuenta regresiva al lanzamiento final (2 dic 2026, 7:00 a. m. Culiacán, `lanzamiento.objetivo` en el JSON), identificación "Equipo 03 · Grupo 3" en el header, predicción final experimental 49–57 m (central 54 m) y bitácora de pruebas (`pruebas` en el JSON).
 - Pendientes:
   - Dominio real del profesor: compilar con `SITE=https://midominio.mx` y sin `BASE_PATH` (ver README) y actualizar `sitio.url` en `src/data/mision.json`.
   - Reemplazar la curva predicha (`prediccion.curva`, hoy estimada con una parábola) por la salida del modelo final de MATLAB.

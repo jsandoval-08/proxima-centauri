@@ -20,6 +20,15 @@ const ys = Array.from({ length: hMax / 10 + 1 }, (_, i) => i * 10);
 const apo = mision.prediccion.apogeo.central;
 
 // Escala del indicador: 0–20 % de error
+const pr = mision.prediccion;
+const rA = lista.find((f) => f.id === 'apogeo');
+const masaReal = mision.real.masa_g ?? null;
+const cap = [
+  { n: 'Apogeo real (altímetro)', v: rA.real === null ? null : `${formato(rA.real, 1)} m` },
+  { n: 'Masa real', v: masaReal === null ? null : `${formato(masaReal, 1)} g` },
+  { n: 'Diferencia de apogeo', v: rA.errAbs === null ? null : `${formato(rA.errAbs, 1)} m` },
+  { n: 'Error %', v: rA.errPct === null ? null : `${formato(rA.errPct, 1)} %` },
+];
 const ESC = 20;
 const pos = prom.valor === null ? null : Math.min(prom.valor, ESC) / ESC * 100;
 ---
@@ -31,6 +40,20 @@ const pos = prom.valor === null ? null : Math.min(prom.valor, ESC) / ESC * 100;
     </div>
 
     <div class="res">
+      <div class="final hud reveal">
+        <p class="etiqueta" style="margin:0 0 6px">{pr.etiqueta}</p>
+        <p class="nota" style="margin:0 0 20px">{pr.aclaracion}</p>
+        <p class="final__ap" style="margin:0">~{formato(pr.apogeo.min, 0)}–{formato(pr.apogeo.max, 0)}<small>m de apogeo</small></p>
+        <p class="nota" style="margin:8px 0 18px">Masa al despegue estimada ~{formato(mision.cohete.masa_despegue_g, 1)} g (rango {mision.cohete.masa_rango_g.min}–{mision.cohete.masa_rango_g.max} g), según el peso final de las piezas en PLA aéreo.</p>
+        <ul class="esc" aria-label="Apogeo según el porcentaje de relleno en PLA aéreo">
+          {pr.escenarios.map((s) => <li><span>PLA aéreo {s.pla_pct} %</span><b>~{formato(s.apogeo_m, 0)} m</b></li>)}
+        </ul>
+        <p class="etiqueta" style="margin:24px 0 10px">Captura tras el lanzamiento (2 de diciembre)</p>
+        <ul class="cap">
+          {cap.map((x) => <li><span>{x.n}</span>{x.v === null ? <b class="pend-t">Pendiente</b> : <b>{x.v}</b>}</li>)}
+        </ul>
+      </div>
+
       <div class="prec hud reveal">
         <div>
           <p class="etiqueta" style="margin:0 0 10px">Error promedio global</p>

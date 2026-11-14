@@ -1,6 +1,7 @@
 ---
 import mision from '../data/mision.json';
 import { fechaLarga, rango } from '../lib/calculos.js';
+import Cuenta from './Cuenta.astro';
 
 const { lanzamiento, prediccion, cohete, sitio } = mision;
 const hecho = lanzamiento.estado === 'completado';
@@ -9,8 +10,8 @@ const fecha = fechaLarga(lanzamiento.fecha);
 const tele = [
   { n: 'Apogeo previsto', v: prediccion.apogeo.central, d: 0, u: 'm', r: `Rango ${rango(prediccion.apogeo, 0)} m` },
   { n: 'Tiempo al apogeo', v: prediccion.tiempo_apogeo.central, d: 2, u: 's', r: `Rango ${rango(prediccion.tiempo_apogeo, 1)} s` },
-  { n: 'Eyección', v: prediccion.tiempo_eyeccion.central, d: 1, u: 's', r: 'Retardo del motor' },
-  { n: 'Masa al despegue', v: cohete.masa_despegue_g, d: 0, u: 'g', r: `Ø ${cohete.diametro_mm} mm · ${cohete.largo_cm} cm` },
+  { n: 'Eyección', v: prediccion.tiempo_eyeccion.central, d: 1, u: 's', r: 'Medida con el motor' },
+  { n: 'Masa al despegue', v: cohete.masa_despegue_g, d: 1, u: 'g', r: `Rango ${cohete.masa_rango_g.min}–${cohete.masa_rango_g.max} g` },
 ];
 ---
 <section class="hero" id="inicio" aria-labelledby="titulo-hero">
@@ -31,6 +32,7 @@ const tele = [
         <span>Lanzamiento: <strong>{hecho ? 'Completado' : 'Pendiente'}</strong></span>
         <em>{fecha ?? 'Fecha por confirmar'}</em>
       </p>
+      {lanzamiento.objetivo && <Cuenta objetivo={lanzamiento.objetivo} fecha={fecha} hora={lanzamiento.hora_texto} />}
     </div>
     <div class="hero__logo hud">
       <span class="hero__coords a" aria-hidden="true">N 24.80 · W 107.39</span>
