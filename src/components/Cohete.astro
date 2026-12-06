@@ -9,7 +9,7 @@ const fmt = (n, d = 0) => n.toLocaleString('es-MX', { minimumFractionDigits: d, 
 const dims = [
   { n: 'Largo con motor', v: c.largo_cm, d: 1, u: 'cm', pre: '~' },
   { n: 'Diámetro', v: c.diametro_mm, d: 0, u: 'mm', pre: 'Ø ' },
-  { n: 'Masa al despegue', v: c.masa_despegue_g, d: 1, u: 'g', pre: '~' },
+  { n: 'Masa al despegue', v: c.masa_despegue_g, d: 1, u: 'g', pre: c.masa_medida ? '' : '~' },
 ];
 const e = c.estabilidad;
 const al = c.aletas;
@@ -91,7 +91,7 @@ const px = 480 / L;
       <article class="hud tarjeta reveal">
         <p class="etiqueta">Recuperación</p>
         <h3>Solo baja la ojiva</h3>
-        <p>La ojiva con el altímetro desciende en un paracaídas {c.recuperacion.paracaidas.toLowerCase()}. El cuerpo cae libre.</p>
+        <p>La ojiva con el altímetro desciende en un paracaídas {c.recuperacion.paracaidas.charAt(0).toLowerCase() + c.recuperacion.paracaidas.slice(1)}. El cuerpo cae libre.</p>
         <p class="nota">{c.recuperacion.paracaidas_estado}.</p>
       </article>
     </div>

@@ -12,33 +12,32 @@ const lista = filas(mision);
 
     <div class="dos">
       <div class="reveal">
-        <p class="lead">Simulamos el vuelo en MATLAB resolviendo la segunda ley de Newton en una sola dimensión, la vertical, dividida en dos fases.</p>
+        <p class="lead">Simulamos el vuelo en MATLAB resolviendo la segunda ley de Newton en una sola dimensión, la vertical, con Runge-Kutta de 4.º orden (paso de 1 ms).</p>
 
         <h3 class="sub">Ascenso con motor y en vuelo libre</h3>
-        <p>Sobre el cohete actúan tres fuerzas: el empuje del motor, la gravedad y el arrastre del aire.</p>
+        <p>Sobre el cohete actúan el empuje medido del motor, la gravedad y el arrastre cuadrático del aire. La masa baja conforme se quema el propelente.</p>
         <pre class="formula" aria-label="m dv/dt = T(t) menos m g menos un medio rho Cd A v por valor absoluto de v"><code>m · dv/dt = T(t) − m·g − ½·ρ·Cd·A·v·|v|</code></pre>
 
         <h3 class="sub">Descenso en paracaídas</h3>
-        <p>Con el paracaídas abierto el arrastre se aproxima como lineal con la velocidad, y la velocidad terminal sale directo.</p>
-        <pre class="formula" aria-label="F igual a menos b por v; velocidad terminal igual a m g entre b"><code>F = −b·v        v_t = m·g / b</code></pre>
+        <p>Con el paracaídas abierto la ojiva baja a su velocidad terminal, con el área de arrastre calibrada en el vuelo de prueba.</p>
+        <pre class="formula" aria-label="velocidad terminal igual a raíz de 2 m g entre rho Cd A"><code>v_t = √( 2·m·g / (ρ·Cd·A) )</code></pre>
       </div>
 
       <div class="reveal">
         <div class="hud tarjeta">
           <p class="etiqueta">Qué simplifica el modelo</p>
           <ul class="lista">
-            <li>Movimiento solo vertical: sin viento ni inclinación.</li>
-            <li>Densidad del aire y coeficiente de arrastre constantes.</li>
-            <li>Curva de empuje aproximada y masa constante durante el vuelo.</li>
-            <li>El arrastre del paracaídas se trata como lineal, aunque en la práctica crece con el cuadrado de la velocidad.</li>
+            <li>Movimiento solo vertical: el viento y la inclinación se tratan como incertidumbre, no se simulan.</li>
+            <li>Coeficiente de arrastre constante en cada fase (con y sin motor).</li>
+            <li>Una sola prueba estática del motor; la variación entre motores se toma de certificaciones NAR.</li>
           </ul>
-          <p class="nota" style="margin-bottom:0">Por eso la calibración con caídas desde 12 m es clave: ajusta el coeficiente <b>b</b> con datos reales.</p>
+          <p class="nota" style="margin-bottom:0">El arrastre del cohete y del paracaídas se calibró con el vuelo de prueba del 25 de noviembre, y la incertidumbre se propagó con Monte Carlo (N = 2000).</p>
         </div>
       </div>
     </div>
 
     <div class="reveal" style="margin-top:40px">
-      <p class="etiqueta" style="margin:0 0 16px">Predicciones preliminares · motor ±{p.tolerancia_motor_pct} %</p>
+      <p class="etiqueta" style="margin:0 0 16px">Predicción oficial · media y rango ±1σ</p>
       <div class="pred">
         {lista.map((f) => (
           <div class="hud tarjeta pred__i">
@@ -49,7 +48,7 @@ const lista = filas(mision);
           </div>
         ))}
       </div>
-      <p class="nota">Los motores Estes varían cerca de ±{p.tolerancia_motor_pct} % entre piezas, por eso el apogeo se reporta como rango. Los valores marcados como estimados se actualizarán con el modelo final.</p>
+      <p class="nota">El impulso varía cerca de {p.tolerancia_motor_pct} % (1σ) entre motores; por eso cada variable se reporta con su rango.</p>
     </div>
   </div>
 </section>

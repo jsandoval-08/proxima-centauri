@@ -143,6 +143,7 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .leyenda i { width: 22px; height: 0; border-top: 2px solid var(--cian-centauri); }
 .leyenda i.p { width: 10px; height: 10px; border: 2px solid var(--cian-centauri); border-radius: 50%; }
 .leyenda i.v { border-top: 2px dashed var(--violeta-nebulosa); }
+.leyenda i.r { border-top: 2px dotted var(--blanco); }
 .graf__lienzo { position: relative; max-width: 780px; margin-inline: auto; }
 .graf svg { width: 100%; height: auto; }
 .g-rej { stroke: var(--azul-orbita); stroke-width: 1; }
@@ -151,6 +152,7 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .g-curva { fill: none; stroke: var(--cian-centauri); stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .is-in .g-curva, html:not(.js) .g-curva { animation: trazo 2.4s .2s cubic-bezier(.3,.6,.3,1) forwards; }
 .g-apo { stroke: var(--violeta-nebulosa); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.g-real { stroke: var(--blanco); stroke-width: 1.5; stroke-dasharray: 2 4; }
 .g-pt { fill: var(--cian-centauri); }
 .g-pulso { fill: none; stroke: var(--cian-centauri); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: pulso 2.2s infinite; }
 .graf__pend { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); background: var(--negro-espacial); border: 1px solid var(--cian-centauri); padding: 10px 16px; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; text-align: center; }

@@ -4,23 +4,51 @@
     "titulo": "Próxima Centauri · Rocket Tec Sinaloa 2026",
     "descripcion": "Landing del cohete del equipo Próxima Centauri para el reto Rocket Tec Sinaloa 2026, Tec de Monterrey, Campus Sinaloa.",
     "url": "https://dominio-por-confirmar.example",
-    "equipo": { "numero": "03", "grupo": "3" },
+    "equipo": {
+      "numero": "03",
+      "grupo": "3"
+    },
     "mision": "Predecir el vuelo con la mayor precisión posible y recuperar el altímetro intacto."
   },
   "lanzamiento": {
-    "estado": "pendiente",
-    "fecha": "2026-12-02",
-    "objetivo": "2026-12-02T07:00:00-07:00",
-    "hora_texto": "7:00 a. m. · hora de Culiacán",
-    "_estados_validos": ["pendiente", "completado"]
+    "estado": "completado",
+    "fecha": "2026-12-04",
+    "objetivo": null,
+    "hora_texto": "8:39 a. m. · hora de Culiacán",
+    "nombre": "Misión GAMMA",
+    "condiciones": "Viento con ráfagas",
+    "_estados_validos": [
+      "pendiente",
+      "completado"
+    ]
   },
   "cohete": {
     "largo_cm": 35.7,
     "diametro_mm": 26,
-    "masa_despegue_g": 50.5,
-    "masa_rango_g": { "min": 49, "max": 55 },
-    "estabilidad": { "cg_cm": 19.3, "cp_min_cm": 24.3, "cp_max_cm": 25.4, "margen_calibres": 2.1, "meta_calibres": 2 },
-    "aletas": { "version": "v2", "cantidad": 4, "forma": "trapezoidales", "hoja_mm": [36, 15, 18, 18], "material": "PLA aéreo" },
+    "masa_despegue_g": 49.1,
+    "masa_rango_g": {
+      "min": 49.1,
+      "max": 49.1
+    },
+    "estabilidad": {
+      "cg_cm": 19.3,
+      "cp_min_cm": 24.3,
+      "cp_max_cm": 25.4,
+      "margen_calibres": 2.1,
+      "meta_calibres": 2
+    },
+    "aletas": {
+      "version": "v2",
+      "cantidad": 4,
+      "forma": "trapezoidales",
+      "hoja_mm": [
+        36,
+        15,
+        18,
+        18
+      ],
+      "material": "PLA aéreo"
+    },
     "motor": {
       "modelo": "Estes A10-3T",
       "impulso_ns": 1.97,
@@ -32,72 +60,296 @@
     "altimetro": "Estes (registra altura máxima)",
     "recuperacion": {
       "descripcion": "Solo la ojiva con el altímetro baja en paracaídas; el cuerpo cae libre.",
-      "paracaidas": "Hexagonal de Mylar de 26.5 cm con spill hole",
-      "paracaidas_g": 5,
-      "paracaidas_estado": "Definido, 5 g con hilos"
-    }
+      "paracaidas": "Hexagonal de tela de paraguas, 36 cm punta a punta, con spill hole de 4 cm",
+      "paracaidas_g": 6.0,
+      "paracaidas_estado": "Cd medido ≈ 0.63 en el vuelo del 25 de noviembre. En el lanzamiento final abrió invertido, pero el altímetro llegó intacto"
+    },
+    "masa_medida": true
   },
   "variables": [
-    { "id": "apogeo", "nombre": "Apogeo", "unidad": "m", "decimales": 1 },
-    { "id": "tiempo_apogeo", "nombre": "Tiempo al apogeo", "unidad": "s", "decimales": 2 },
-    { "id": "tiempo_eyeccion", "nombre": "Tiempo de eyección", "unidad": "s", "decimales": 1 },
-    { "id": "velocidad_descenso", "nombre": "Velocidad de descenso", "unidad": "m/s", "decimales": 1 },
-    { "id": "tiempo_total", "nombre": "Tiempo total de vuelo", "unidad": "s", "decimales": 1 }
+    {
+      "id": "apogeo",
+      "nombre": "Apogeo",
+      "unidad": "m",
+      "decimales": 1
+    },
+    {
+      "id": "tiempo_apogeo",
+      "nombre": "Tiempo al apogeo",
+      "unidad": "s",
+      "decimales": 2
+    },
+    {
+      "id": "tiempo_eyeccion",
+      "nombre": "Tiempo de eyección",
+      "unidad": "s",
+      "decimales": 2
+    },
+    {
+      "id": "velocidad_descenso",
+      "nombre": "Velocidad de descenso",
+      "unidad": "m/s",
+      "decimales": 1
+    },
+    {
+      "id": "tiempo_total",
+      "nombre": "Tiempo total de vuelo",
+      "unidad": "s",
+      "decimales": 1
+    }
   ],
   "prediccion": {
-    "tolerancia_motor_pct": 10,
-    "etiqueta": "PREDICCIÓN FINAL EXPERIMENTAL",
-    "aclaracion": "Mejor estimación actual; se afina con las masas reales de las piezas.",
-    "escenarios": [
-      { "pla_pct": 65, "apogeo_m": 49 },
-      { "pla_pct": 55, "apogeo_m": 54 },
-      { "pla_pct": 50, "apogeo_m": 57 }
-    ],
-    "apogeo": { "min": 49, "max": 57, "central": 54, "estimado": true },
-    "tiempo_apogeo": { "min": 3.5, "max": 3.6, "central": 3.55, "estimado": true },
-    "tiempo_eyeccion": { "min": 4.04, "max": 4.04, "central": 4.04, "estimado": false },
-    "velocidad_descenso": { "min": 4, "max": 4, "central": 4, "estimado": true },
-    "tiempo_total": { "min": 18, "max": 18, "central": 18, "estimado": true },
+    "tolerancia_motor_pct": 5.7,
+    "etiqueta": "PREDICCIÓN OFICIAL · MATLAB",
+    "aclaracion": "Monte Carlo con N = 2000 y masa medida de 49.1 g. Rango = media ± 1σ; la incertidumbre dominante es el impulso entre motores (σ ≈ 5.7 %).",
+    "apogeo": {
+      "min": 54.9,
+      "max": 67.9,
+      "central": 61.4,
+      "estimado": false
+    },
+    "tiempo_apogeo": {
+      "min": 3.55,
+      "max": 3.89,
+      "central": 3.72,
+      "estimado": false
+    },
+    "tiempo_eyeccion": {
+      "min": 3.96,
+      "max": 4.26,
+      "central": 4.11,
+      "estimado": false
+    },
+    "velocidad_descenso": {
+      "min": 2.6,
+      "max": 2.8,
+      "central": 2.7,
+      "estimado": false
+    },
+    "tiempo_total": {
+      "min": 23.3,
+      "max": 28.9,
+      "central": 26.1,
+      "estimado": false
+    },
     "curva": {
-      "estimado": true,
-      "unidades": { "t": "s", "h": "m" },
-      "puntos": [[0,0],[0.5,14.1],[1,26.1],[1.5,36],[2,43.7],[2.5,49.3],[3,52.7],[3.5,54],[4,53],[4.5,51.1],[5,49.2],[5.5,47.3],[6,45.4],[6.5,43.5],[7,41.6],[7.5,39.7],[8,37.8],[8.5,35.9],[9,34],[9.5,32.1],[10,30.2],[10.5,28.3],[11,26.4],[11.5,24.5],[12,22.6],[12.5,20.7],[13,18.9],[13.5,17],[14,15.1],[14.5,13.2],[15,11.3],[15.5,9.4],[16,7.5],[16.5,5.6],[17,3.7],[17.5,1.8],[18,0]]
+      "estimado": false,
+      "unidades": {
+        "t": "s",
+        "h": "m"
+      },
+      "puntos": [
+        [
+          0,
+          0
+        ],
+        [
+          0.25,
+          2.3
+        ],
+        [
+          0.5,
+          8.8
+        ],
+        [
+          0.75,
+          15.6
+        ],
+        [
+          1,
+          23.0
+        ],
+        [
+          1.5,
+          36.3
+        ],
+        [
+          2,
+          46.5
+        ],
+        [
+          2.5,
+          54.0
+        ],
+        [
+          3,
+          58.8
+        ],
+        [
+          3.5,
+          61.2
+        ],
+        [
+          3.72,
+          61.4
+        ],
+        [
+          4.11,
+          60.7
+        ],
+        [
+          6,
+          55.4
+        ],
+        [
+          8,
+          49.9
+        ],
+        [
+          10,
+          44.4
+        ],
+        [
+          12,
+          38.9
+        ],
+        [
+          14,
+          33.4
+        ],
+        [
+          16,
+          27.9
+        ],
+        [
+          18,
+          22.3
+        ],
+        [
+          20,
+          16.8
+        ],
+        [
+          22,
+          11.3
+        ],
+        [
+          24,
+          5.8
+        ],
+        [
+          26.1,
+          0
+        ]
+      ]
+    },
+    "alternativa": {
+      "metodo": "RPL",
+      "apogeo_m": 56.8
     }
   },
   "real": {
-    "apogeo": null,
+    "apogeo": 63,
     "tiempo_apogeo": null,
-    "tiempo_eyeccion": null,
+    "tiempo_eyeccion": 4.58,
     "velocidad_descenso": null,
     "tiempo_total": null,
-    "masa_g": null,
-    "altimetro": null,
-    "_altimetro_valores": ["intacto", "dañado", null],
-    "puntos_vuelo": []
+    "masa_g": 49.1,
+    "altimetro": "intacto",
+    "_altimetro_valores": [
+      "intacto",
+      "dañado",
+      null
+    ],
+    "_nota_no_medidos": "Tiempo al apogeo, descenso y tiempo total no se pudieron medir: el video sigue al cohete sin referencia fija y termina antes del aterrizaje.",
+    "puntos_vuelo": [
+      [
+        0.2,
+        2.2
+      ]
+    ]
   },
   "bitacora": [
-    { "fase": "1", "titulo": "Requisitos", "estado": "completada", "detalle": null },
-    { "fase": "2", "titulo": "Materiales y pruebas de banco", "estado": "en_curso", "detalle": "Compras pendientes" },
-    { "fase": "3", "titulo": "Diseño de paracaídas", "estado": "en_curso", "detalle": "Sub-paso 3E: unión hilos-destorcedor-cordón" },
-    { "fase": "4", "titulo": "Calibración con caídas desde 12 m", "estado": "pendiente", "detalle": null },
-    { "fase": "5", "titulo": "Integración", "estado": "pendiente", "detalle": null },
-    { "fase": "6", "titulo": "Modelo final", "estado": "pendiente", "detalle": null },
-    { "fase": "L", "titulo": "Lanzamiento", "estado": "pendiente", "detalle": "Miércoles 2 de diciembre de 2026, 7:00 a. m. (hora de Culiacán)" }
+    {
+      "fase": "1",
+      "titulo": "Requisitos",
+      "estado": "completada",
+      "detalle": null
+    },
+    {
+      "fase": "2",
+      "titulo": "Materiales y pruebas de banco",
+      "estado": "completada",
+      "detalle": "Curva de empuje del A10-3T medida con PASCO: 1.97 N·s, quemado 1.03 s."
+    },
+    {
+      "fase": "3",
+      "titulo": "Diseño de paracaídas",
+      "estado": "completada",
+      "detalle": "Hexagonal de 36 cm en tela de paraguas, 6 g con hilos."
+    },
+    {
+      "fase": "4",
+      "titulo": "Calibración",
+      "estado": "completada",
+      "detalle": "Vuelo de prueba del 25 de noviembre: Cd del cohete y del paracaídas calibrados con datos reales."
+    },
+    {
+      "fase": "5",
+      "titulo": "Integración",
+      "estado": "completada",
+      "detalle": "Cohete armado y pesado: 49.1 g al despegue."
+    },
+    {
+      "fase": "6",
+      "titulo": "Modelo final",
+      "estado": "completada",
+      "detalle": "MATLAB con arrastre cuadrático, RK4 y Monte Carlo: 61.4 m de apogeo."
+    },
+    {
+      "fase": "L",
+      "titulo": "Lanzamiento",
+      "estado": "completada",
+      "detalle": "Viernes 4 de diciembre de 2026, 8:39 a. m. Altímetro: 63 m, intacto."
+    }
   ],
   "pruebas": [
     {
       "fecha": "2026-11-13",
       "titulo": "Vuelo de prueba extra",
       "detalle": "Motor regalado, sin aletas ni altímetro. Inestable (margen ≈ −6 calibres): se volteó a los 0.3 s y llegó a ~8 m de apogeo. Sirvió para validar el arranque del modelo; no cambia la predicción. Se confirmó que el sistema de hilos y la separación de la ojiva funcionan. El paracaídas provisional se quemó por falta de wadding y cinta de aluminio."
+    },
+    {
+      "fecha": "2026-11-25",
+      "titulo": "Vuelo de prueba de calibración",
+      "detalle": "El altímetro marcó 69 m contra 68.8 m del modelo directo. Eyección a 4.18 s y descenso a ≈ 2.75 m/s. Con este vuelo se calibraron el arrastre del cohete y el del paracaídas. Recuperación completa, sin daños."
+    },
+    {
+      "fecha": "2026-12-04",
+      "titulo": "Lanzamiento final · Misión GAMMA",
+      "detalle": "Viento con ráfagas. El altímetro marcó 63 m contra 61.4 m de MATLAB (error 2.5 %) y 56.8 m de RPL (9.8 %). La eyección llegó 0.47 s tarde por el retardo del motor y el paracaídas abrió invertido, pero el altímetro volvió intacto."
     }
   ],
-  "_bitacora_estados_validos": ["completada", "en_curso", "pendiente"],
+  "_bitacora_estados_validos": [
+    "completada",
+    "en_curso",
+    "pendiente"
+  ],
   "equipo": [
-    { "nombre": "Javier Sandoval Dávila", "rol": "Líder de equipo", "carrera": "Ing. en Tecnologías Computacionales", "foto": null },
-    { "nombre": "Brian Cázares Molina", "rol": "Integrante", "carrera": "Ing. en Tecnologías Computacionales", "foto": null },
-    { "nombre": "Oscar Ureta Acedo", "rol": "Integrante", "carrera": "Ing. en IA y Ciencia de Datos", "foto": null },
-    { "nombre": "Jesús Ciau Gómez", "rol": "Integrante", "carrera": "Ing. en Mecatrónica", "foto": null },
-    { "nombre": "Gabriel Heredia Ibarra", "rol": "Integrante", "carrera": "Ing. en Física Industrial", "foto": null }
+    {
+      "nombre": "Javier Sandoval Dávila",
+      "rol": "Líder de equipo",
+      "carrera": "Ing. en Tecnologías Computacionales",
+      "foto": null
+    },
+    {
+      "nombre": "Brian Cázares Molina",
+      "rol": "Integrante",
+      "carrera": "Ing. en Tecnologías Computacionales",
+      "foto": null
+    },
+    {
+      "nombre": "Jesús Ciau Gómez",
+      "rol": "Integrante",
+      "carrera": "Ing. en Mecatrónica",
+      "foto": null
+    },
+    {
+      "nombre": "Gabriel Heredia Ibarra",
+      "rol": "Integrante",
+      "carrera": "Ing. en Física Industrial",
+      "foto": null
+    }
   ],
   "footer": {
     "institucion": "Tec de Monterrey · Campus Sinaloa · 2026"

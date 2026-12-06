@@ -1,13 +1,19 @@
 ---
 import mision from '../data/mision.json';
-import { fechaLarga, rango } from '../lib/calculos.js';
+import { fechaLarga, rango, filas } from '../lib/calculos.js';
 import Cuenta from './Cuenta.astro';
 
 const { lanzamiento, prediccion, cohete, sitio } = mision;
 const hecho = lanzamiento.estado === 'completado';
 const fecha = fechaLarga(lanzamiento.fecha);
 
-const tele = [
+const fA = filas(mision).find((f) => f.id === 'apogeo');
+const tele = hecho && fA.real !== null ? [
+  { n: 'Apogeo real', v: fA.real, d: 0, u: 'm', r: `Altímetro ${mision.real.altimetro ?? ''}`.trim() },
+  { n: 'Apogeo previsto', v: prediccion.apogeo.central, d: 1, u: 'm', r: 'Modelo MATLAB' },
+  { n: 'Error del apogeo', v: fA.errPct, d: 1, u: '%', r: `${fA.errAbs.toLocaleString('es-MX', { maximumFractionDigits: 1 })} m de diferencia` },
+  { n: 'Masa al despegue', v: cohete.masa_despegue_g, d: 1, u: 'g', r: 'Medida en báscula' },
+] : [
   { n: 'Apogeo previsto', v: prediccion.apogeo.central, d: 0, u: 'm', r: `Rango ${rango(prediccion.apogeo, 0)} m` },
   { n: 'Tiempo al apogeo', v: prediccion.tiempo_apogeo.central, d: 2, u: 's', r: `Rango ${rango(prediccion.tiempo_apogeo, 1)} s` },
   { n: 'Eyección', v: prediccion.tiempo_eyeccion.central, d: 1, u: 's', r: 'Medida con el motor' },
