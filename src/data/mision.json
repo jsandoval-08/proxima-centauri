@@ -35,12 +35,12 @@
       "max": 49.1
     },
     "estabilidad": {
-      "cg_cm": 18.7,
+      "cg_cm": 19.4,
       "cp_min_cm": 26.0,
       "cp_max_cm": 26.0,
-      "margen_calibres": 2.6,
+      "margen_calibres": 2.3,
       "meta_calibres": 2,
-      "fuente": "RPL (Barrowman)"
+      "fuente": "RPL (Barrowman), diseño final de 49.1 g; 2.7 cal al apagarse el motor"
     },
     "aletas": {
       "version": "v2",
@@ -520,6 +520,26 @@
     },
     "diseno": [
       {
+        "src": "medios/cohete-terminado-lab.webp",
+        "alt": "El cohete PC-01 terminado y ensamblado, de pie sobre la báscula del laboratorio",
+        "pie": "PC-01 ensamblado en el laboratorio. La báscula marca 37.4 g porque se pesó sin altímetro y casi sin carga interna; listo para volar pesó 49.1 g."
+      },
+      {
+        "src": "medios/impresion-3d.webp",
+        "alt": "Piezas del cohete impresas en PLA aéreo sobre la cama de la impresora 3D: tubos de ojiva, portamotores y aletas",
+        "pie": "Impresión 3D de las piezas en PLA aéreo"
+      },
+      {
+        "src": "medios/rpl-cohete.webp",
+        "alt": "Diseño del cohete en Rocket Physics Lab Sinaloa con centro de masa en 19.4 cm y centro de presión en 26 cm",
+        "pie": "Diseño en RPL · CM 19.4 cm, CP 26 cm, 49.1 g"
+      },
+      {
+        "src": "medios/cohete-plataforma.webp",
+        "alt": "El PC-01 completo en la plataforma antes del lanzamiento",
+        "pie": "PC-01 en la plataforma, 4 de diciembre"
+      },
+      {
         "src": "medios/stl-cohete.webp",
         "alt": "Modelo 3D del cohete PC-01 completo con ojiva, tubo, portaguía, portamotor y cuatro aletas",
         "pie": "PC-01 completo · modelo final (STL, 344 mm)"
@@ -586,6 +606,16 @@
         "src": "medios/flow-resultados.webp",
         "alt": "Tabla de objetivos convergidos de fuerza en SolidWorks Flow Simulation",
         "pie": "Objetivos de fuerza convergidos · Flow Simulation"
+      },
+      {
+        "src": "medios/rpl-resultados.webp",
+        "alt": "Resumen de vuelo en RPL: apogeo 56.8 m a los 3.5 s, velocidad máxima 29.2 m/s",
+        "pie": "RPL · resumen del vuelo (apogeo 56.8 m)"
+      },
+      {
+        "src": "medios/rpl-estabilidad.webp",
+        "alt": "Análisis de estabilidad en RPL: margen de 2.34 calibres",
+        "pie": "RPL · margen de estabilidad 2.34 cal"
       }
     ],
     "lanzamientos": [],
@@ -594,6 +624,16 @@
         "src": "medios/grupal-despues.webp",
         "alt": "El equipo después de la recuperación",
         "pie": "Equipo después de la misión GAMMA"
+      },
+      {
+        "src": "medios/cohete-terminado-lab.webp",
+        "alt": "El PC-01 terminado en el laboratorio",
+        "pie": "PC-01 terminado"
+      },
+      {
+        "src": "medios/impresion-3d.webp",
+        "alt": "Piezas impresas en 3D",
+        "pie": "Impresión 3D en PLA aéreo"
       },
       {
         "src": "medios/cohete-plataforma.webp",
