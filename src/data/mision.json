@@ -522,7 +522,12 @@
       {
         "src": "medios/cohete-terminado-lab.webp",
         "alt": "El cohete PC-01 terminado y ensamblado, de pie sobre la báscula del laboratorio",
-        "pie": "PC-01 terminado y ensamblado en el laboratorio"
+        "pie": "PC-01 terminado y ensamblado en el laboratorio (báscula Adam HCB3001)"
+      },
+      {
+        "src": "medios/impresion-3d.webp",
+        "alt": "Piezas del cohete impresas en PLA aéreo sobre la cama de la impresora 3D: tubos de ojiva, portamotores y aletas",
+        "pie": "Impresión 3D de las piezas en PLA aéreo"
       },
       {
         "src": "medios/rpl-cohete.webp",
@@ -624,6 +629,11 @@
         "src": "medios/cohete-terminado-lab.webp",
         "alt": "El PC-01 terminado en el laboratorio",
         "pie": "PC-01 terminado"
+      },
+      {
+        "src": "medios/impresion-3d.webp",
+        "alt": "Piezas impresas en 3D",
+        "pie": "Impresión 3D en PLA aéreo"
       },
       {
         "src": "medios/cohete-plataforma.webp",
