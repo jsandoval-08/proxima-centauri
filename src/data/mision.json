@@ -484,14 +484,20 @@
   },
   "documentacion": {
     "resumen_imrad": "Predijimos el vuelo de un cohete con motor Estes A10-3T a partir de una prueba estática propia, un vuelo de calibración y un modelo 1D en MATLAB con Monte Carlo. El altímetro registró 63 m frente a 61.4 m de MATLAB (2.5 %) y 56.8 m de RPL (9.8 %), ambos dentro del margen de 10 % fijado antes del vuelo. La eyección ocurrió 0.47 s después de lo previsto por la variación del motor, y el descenso no se pudo validar porque el paracaídas abrió invertido.",
-    "reporte_url": null,
+    "reporte_url": "reporte/IMRaD-ProximaCentauri.pdf",
     "referencias": [
-      "NASA Glenn Research Center (s. f.). Beginner's Guide to Rockets.",
-      "National Association of Rocketry. Certificaciones de motores Estes de 13 mm.",
-      "Estes Industries. Ficha técnica del motor A10-3T.",
+      "Agencia Espacial Mexicana. (2019, 2 de diciembre). Listo el lanzamiento del nanosatélite mexicano AzTechSat-1. Gobierno de México.",
+      "Anderson, J. D., Jr. (2024). Fundamentals of aerodynamics (7.ª ed.). McGraw Hill.",
+      "MathWorks. (s. f.). Solve nonstiff ODEs.",
+      "Moschidis, P. G., Bithas, P. S., y Meyer, F. (2026). Design, fabrication, and testing of a 3D-printed model rocket with integrated telemetry systems. Sensors, 26(16), 5022.",
+      "NASA. (s. f.-a). Flight of a model rocket. Glenn Research Center.",
+      "NASA. (s. f.-b). Flight to orbit. Glenn Research Center.",
+      "NASA. (s. f.-c). Sounding rockets overview.",
+      "Secretaría de Economía. (s. f.). Fabricación de equipo aeroespacial. Data México.",
+      "Sutton, G. P., y Biblarz, O. (2016). Rocket propulsion elements (9.ª ed.). Wiley.",
       "Chucuan, E. RPL · Rocket Physics Lab Sinaloa (software, GPL-3.0)."
     ],
-    "agradecimientos": "Al profesor Chucuan, por el reto, el simulador RPL y la impresión de piezas en PLA aéreo; a nuestros socios formadores Optimen y Clúster Aeroespacial del Bajío; y al Tec de Monterrey, Campus Sinaloa, por el espacio y el equipo de laboratorio.",
+    "agradecimientos": "A la maestra Kassandra Meza Ibarra, por su apoyo en el tratamiento del papel retardante con ácido bórico; a nuestros socios formadores Optimen y Clúster Aeroespacial del Bajío; y al Tec de Monterrey, Campus Sinaloa, por el espacio y el equipo de laboratorio.",
     "enlaces": [
       {
         "nombre": "Rocket Physics Lab Sinaloa",
