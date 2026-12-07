@@ -11,7 +11,7 @@ const ruta = (s) => (/^https?:/.test(s) ? s : `${base}${s.replace(/^\//, '')}`);
       {items.map((it) => (
         <li>
           <figure>
-            <a href={ruta(it.src)} target="_blank" rel="noopener"><img src={ruta(it.src)} alt={it.alt} loading="lazy" decoding="async" /></a>
+            <a href={ruta(it.href ?? it.src)} target="_blank" rel="noopener"><img src={ruta(it.src)} alt={it.alt} loading="lazy" decoding="async" /></a>
             {it.pie && <figcaption>{it.pie}</figcaption>}
           </figure>
         </li>

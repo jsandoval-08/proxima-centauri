@@ -64,7 +64,7 @@
     "altimetro": "Estes (registra altura máxima)",
     "recuperacion": {
       "descripcion": "Solo la ojiva con el altímetro baja en paracaídas; el cuerpo cae libre.",
-      "paracaidas": "Hexagonal de tela de paraguas, 36 cm punta a punta, con spill hole de 4 cm",
+      "paracaidas": "Hexagonal de tela de paraguas, 36 cm punta a punta, con orificio central de 4 cm",
       "paracaidas_g": 6.0,
       "paracaidas_estado": "Cd medido ≈ 0.63 en el vuelo del 25 de noviembre. En el lanzamiento final abrió invertido, pero el altímetro llegó intacto"
     },
@@ -145,7 +145,7 @@
       "puntos": [
         [
           0,
-          0
+          0.0
         ],
         [
           0.25,
@@ -193,23 +193,23 @@
         ],
         [
           6,
-          55.4
+          54.9
         ],
         [
           8,
-          49.9
+          49.5
         ],
         [
           10,
-          44.4
+          44.1
         ],
         [
           12,
-          38.9
+          38.7
         ],
         [
           14,
-          33.4
+          33.3
         ],
         [
           16,
@@ -217,25 +217,30 @@
         ],
         [
           18,
-          22.3
+          22.5
         ],
         [
           20,
-          16.8
+          17.1
         ],
         [
           22,
-          11.3
+          11.7
         ],
         [
           24,
-          5.8
+          6.3
         ],
         [
-          26.1,
-          0
+          26,
+          0.9
+        ],
+        [
+          26.12,
+          0.6
         ]
-      ]
+      ],
+      "fuente": "MATLAB R2026b · prediccion_vuelo_ProximaCentauri.m"
     },
     "alternativa": {
       "metodo": "RPL",
@@ -558,6 +563,21 @@
         "pie": "Prueba estática · datos crudos PASCO (Run 5)"
       },
       {
+        "src": "medios/matlab-codigo-consola.webp",
+        "alt": "MATLAB R2026b con el script prediccion_vuelo_ProximaCentauri.m y la consola mostrando apogeo de 61.4 m a los 3.72 s",
+        "pie": "MATLAB · script final y resultados en consola"
+      },
+      {
+        "src": "medios/matlab-graficas-ascenso.webp",
+        "alt": "Gráficas de MATLAB de F(t), a(t), v(t) y s(t) de 0 a 5 s con MaxQ, apogeo y separación marcados",
+        "pie": "MATLAB · F, a, v y s en el ascenso (0–5 s)"
+      },
+      {
+        "src": "medios/matlab-graficas-vuelo.webp",
+        "alt": "Gráficas de MATLAB de F(t), a(t), v(t) y s(t) del vuelo completo hasta el aterrizaje",
+        "pie": "MATLAB · F, a, v y s del vuelo completo"
+      },
+      {
         "src": "medios/flow-modelo.webp",
         "alt": "Dominio computacional de SolidWorks Flow Simulation alrededor del modelo",
         "pie": "Dominio y condiciones · SolidWorks Flow Simulation"
@@ -569,7 +589,56 @@
       }
     ],
     "lanzamientos": [],
-    "galeria": [],
+    "galeria": [
+      {
+        "src": "medios/grupal-despues.webp",
+        "alt": "El equipo después de la recuperación",
+        "pie": "Equipo después de la misión GAMMA"
+      },
+      {
+        "src": "medios/cohete-plataforma.webp",
+        "alt": "El PC-01 en la plataforma",
+        "pie": "PC-01 en la plataforma"
+      },
+      {
+        "src": "medios/despegue-camara-lenta.webp",
+        "href": "medios/despegue-camara-lenta.mp4",
+        "alt": "Cuadro del video del despegue en cámara lenta",
+        "pie": "Video · despegue en cámara lenta"
+      },
+      {
+        "src": "medios/vuelo-completo.webp",
+        "href": "medios/vuelo-completo.mp4",
+        "alt": "Cuadro del video del vuelo completo",
+        "pie": "Video · vuelo completo"
+      },
+      {
+        "src": "medios/prueba-paracaidas.webp",
+        "href": "medios/prueba-paracaidas.mp4",
+        "alt": "Cuadro del video de la prueba del paracaídas",
+        "pie": "Video · prueba del paracaídas"
+      },
+      {
+        "src": "medios/stl-cohete.webp",
+        "alt": "Modelo 3D del PC-01",
+        "pie": "Modelo 3D del PC-01"
+      },
+      {
+        "src": "medios/prueba-estatica.webp",
+        "alt": "Datos crudos de la prueba estática",
+        "pie": "Prueba estática del motor"
+      },
+      {
+        "src": "medios/matlab-graficas-ascenso.webp",
+        "alt": "Gráficas de MATLAB del ascenso",
+        "pie": "Simulación en MATLAB"
+      },
+      {
+        "src": "medios/flow-modelo.webp",
+        "alt": "Modelo en Flow Simulation",
+        "pie": "SolidWorks Flow Simulation"
+      }
+    ],
     "videos": {
       "slowmo": {
         "url": "medios/despegue-camara-lenta.mp4",
@@ -586,6 +655,11 @@
         "poster": "medios/prueba-paracaidas.webp",
         "titulo": "Prueba de caída del paracaídas"
       }
+    },
+    "cohete_antes": {
+      "src": "medios/cohete-plataforma.webp",
+      "alt": "El cohete PC-01 completo sobre la plataforma de lanzamiento segundos antes del despegue",
+      "pie": "No se tomó una foto grupal con el cohete antes del lanzamiento; se muestra el PC-01 completo en la plataforma, cuadro del video de despegue."
     }
   }
 }

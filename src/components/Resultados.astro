@@ -83,29 +83,6 @@ const pos = prom.valor === null ? null : Math.min(prom.valor, ESC) / ESC * 100;
         </ul>
       </div>
 
-      <div class="prec hud reveal">
-        <div>
-          <p class="etiqueta" style="margin:0 0 10px">Error promedio global</p>
-          {prom.valor === null
-            ? <p class="prec__n pend" style="margin:0">PENDIENTE DE LANZAMIENTO</p>
-            : <p class="prec__n" style="margin:0">{formato(prom.valor, 1)}<small>%</small></p>}
-          <p class="nota" style="margin:10px 0 0">
-            {prom.valor === null
-              ? 'Se calcula al registrar los datos reales.'
-              : `Promedio de ${prom.n} de ${lista.length} variables. Menor es mejor.`}
-          </p>
-        </div>
-        <div aria-hidden="true">
-          <div class="escala">
-            {[0, 5, 10, 15, 20].map((v) => (
-              <><span class="g" style={`left:${v / ESC * 100}%`}></span><b style={`left:${v / ESC * 100}%`}>{v}%</b></>
-            ))}
-            {[2.5, 7.5, 12.5, 17.5].map((v) => <span style={`left:${v / ESC * 100}%`}></span>)}
-            {pos !== null && <i style={`left:${pos}%`}></i>}
-          </div>
-        </div>
-      </div>
-
       <div class="tabla-w hud reveal">
         <table class="tabla">
           <caption class="etiqueta">Tabla comparativa · error % = |predicho − real| / real × 100</caption>
@@ -147,7 +124,7 @@ const pos = prom.valor === null ? null : Math.min(prom.valor, ESC) / ESC * 100;
       <div class="graf hud reveal" id="grafica">
         <div class="graf__cab">
           <span class="etiqueta" style="margin:0">Altura vs. tiempo</span>
-          <span class="leyenda"><i></i>Curva predicha{curva.estimado ? ' (estimada)' : ''}</span>
+          <span class="leyenda"><i></i>Curva predicha (MATLAB){curva.estimado ? ' (estimada)' : ''}</span>
           <span class="leyenda"><i class="p"></i>Datos reales</span>
           <span class="leyenda"><i class="v"></i>Apogeo previsto {formato(apo, 1)} m</span>
           {apoReal !== null && <span class="leyenda"><i class="r"></i>Apogeo real {formato(apoReal, 0)} m</span>}
