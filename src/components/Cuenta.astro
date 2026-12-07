@@ -1,19 +1,28 @@
 ---
-const { objetivo, fecha, hora } = Astro.props;
+const { objetivo, fecha, hora, completado = false, nombre } = Astro.props;
 const unidades = ['Días', 'Horas', 'Min', 'Seg'];
 ---
-<div class="cuenta" data-objetivo={objetivo}>
-  <p class="etiqueta" style="margin:0 0 10px" id="cuenta-t">Cuenta regresiva al lanzamiento final</p>
-  <div class="cuenta__grid" role="timer" aria-labelledby="cuenta-t" data-grid>
-    {unidades.map((u) => (
-      <div class="cuenta__c"><span class="cuenta__v" data-u={u}>--</span><span class="cuenta__l">{u}</span></div>
-    ))}
+{completado ? (
+  <div class="cuenta cuenta--fin">
+    <p class="etiqueta" style="margin:0 0 10px">Contador de misión · estado final</p>
+    <div class="cuenta__grid" aria-hidden="true">
+      {unidades.map((u) => <div class="cuenta__c"><span class="cuenta__v">00</span><span class="cuenta__l">{u}</span></div>)}
+    </div>
+    <p class="cuenta__fin">{nombre ?? 'Misión'} completada</p>
+    <p class="nota cuenta__nota">{fecha} · {hora}</p>
   </div>
-  <p class="cuenta__fin" data-fin hidden>LANZAMIENTO</p>
-  <p class="nota cuenta__nota">{fecha} · {hora}</p>
-</div>
+) : objetivo && (
+  <div class="cuenta" data-objetivo={objetivo}>
+    <p class="etiqueta" style="margin:0 0 10px" id="cuenta-t">Cuenta regresiva al lanzamiento final</p>
+    <div class="cuenta__grid" role="timer" aria-labelledby="cuenta-t" data-grid>
+      {unidades.map((u) => <div class="cuenta__c"><span class="cuenta__v" data-u={u}>--</span><span class="cuenta__l">{u}</span></div>)}
+    </div>
+    <p class="cuenta__fin" data-fin hidden>LANZAMIENTO</p>
+    <p class="nota cuenta__nota">{fecha} · {hora}</p>
+  </div>
+)}
 <script>
-  const raiz = document.querySelector('.cuenta');
+  const raiz = document.querySelector('.cuenta[data-objetivo]');
   if (raiz) {
     const meta = new Date(raiz.dataset.objetivo).getTime();
     const vals = [...raiz.querySelectorAll('[data-u]')];
@@ -23,11 +32,7 @@ const unidades = ['Días', 'Horas', 'Min', 'Seg'];
     let id;
     const tic = () => {
       const s = Math.max(0, Math.floor((meta - Date.now()) / 1000));
-      if (s === 0) {
-        grid.hidden = true; fin.hidden = false;
-        clearInterval(id);
-        return;
-      }
+      if (s === 0) { grid.hidden = true; fin.hidden = false; clearInterval(id); return; }
       const v = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
       vals.forEach((el, i) => { el.textContent = p2(v[i]); });
     };

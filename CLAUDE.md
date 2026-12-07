@@ -33,7 +33,9 @@ El reto se gana prediciendo el vuelo lo más cerca posible del real con el altí
 ## Estado del proyecto (actualizado 2026-12-06)
 - Fases A a D completadas. Repo: https://github.com/jsandoval-08/proxima-centauri (rama `main`). En línea: https://jsandoval-08.github.io/proxima-centauri/ ; cada push a `main` despliega con `.github/workflows/deploy.yml`.
 - Actualización 6 dic 2026 (post-lanzamiento): lanzamiento final "Misión GAMMA" el 4 dic 2026, 8:39 a. m. Altímetro 63 m, intacto. Predicción oficial MATLAB 61.4 m (rango ±1σ 54.9–67.9, Monte Carlo N = 2000, masa medida 49.1 g); RPL 56.8 m como comparación (`prediccion.alternativa`). Eyección real 4.58 s vs 4.11 s. Tiempo al apogeo, descenso y tiempo total quedan en `null` = "No medible" (el video no lo permitió). Curva predicha = salida del modelo final. Cuenta regresiva retirada (`lanzamiento.objetivo: null`). Oscar Ureta salió del equipo.
+- Reestructura 6 dic 2026: la página sigue las 12 secciones del checklist del profe (01 identidad · 02 equipo · 03 misión · 04 ruta · 05 diseño y manufactura · 06 experimentación · 07 física del vuelo · 08 campaña · 09 resultados · 10 aprendizajes · 11 documentación). Las series F(t), a(t), v(t), s(t) y la curva del motor viven en `src/data/fisica.json`, generado con `python3 scripts/fisica.py` (no editar a mano). Fotos y videos se declaran en `medios` del JSON (rutas relativas a `public/`, videos como URL de YouTube); null o lista vacía = no se muestra, sin placeholders.
 - Pendientes:
+  - Fotos y videos (carpeta de Drive de Javier) y URL del sitio oficial de Rocket Tec Sinaloa 2026 (`documentacion.enlaces`). PDF del IMRaD autorizado en `documentacion.reporte_url`.
   - Dominio real del profesor: compilar con `SITE=https://midominio.mx` y sin `BASE_PATH` (ver README) y actualizar `sitio.url` en `src/data/mision.json`.
   - Fotos del equipo: ruta en `foto` y archivo en `public/`.
 - Decisiones ya confirmadas por el equipo:

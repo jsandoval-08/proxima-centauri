@@ -8,7 +8,11 @@
       "numero": "03",
       "grupo": "3"
     },
-    "mision": "Predecir el vuelo con la mayor precisión posible y recuperar el altímetro intacto."
+    "mision": "Predecir el vuelo con la mayor precisión posible y recuperar el altímetro intacto.",
+    "cohete_nombre": "PC-01",
+    "slogan": "Predecir, no presumir.",
+    "institucion": "Tecnológico de Monterrey, Campus Sinaloa",
+    "reto": "Rocket Tec Sinaloa 2026"
   },
   "lanzamiento": {
     "estado": "completado",
@@ -23,7 +27,7 @@
     ]
   },
   "cohete": {
-    "largo_cm": 35.7,
+    "largo_cm": 34.5,
     "diametro_mm": 26,
     "masa_despegue_g": 49.1,
     "masa_rango_g": {
@@ -31,11 +35,12 @@
       "max": 49.1
     },
     "estabilidad": {
-      "cg_cm": 19.3,
-      "cp_min_cm": 24.3,
-      "cp_max_cm": 25.4,
-      "margen_calibres": 2.1,
-      "meta_calibres": 2
+      "cg_cm": 18.7,
+      "cp_min_cm": 26.0,
+      "cp_max_cm": 26.0,
+      "margen_calibres": 2.6,
+      "meta_calibres": 2,
+      "fuente": "RPL (Barrowman)"
     },
     "aletas": {
       "version": "v2",
@@ -44,8 +49,7 @@
       "hoja_mm": [
         36,
         15,
-        18,
-        18
+        22
       ],
       "material": "PLA aéreo"
     },
@@ -259,99 +263,254 @@
       ]
     ]
   },
-  "bitacora": [
-    {
-      "fase": "1",
-      "titulo": "Requisitos",
-      "estado": "completada",
-      "detalle": null
-    },
-    {
-      "fase": "2",
-      "titulo": "Materiales y pruebas de banco",
-      "estado": "completada",
-      "detalle": "Curva de empuje del A10-3T medida con PASCO: 1.97 N·s, quemado 1.03 s."
-    },
-    {
-      "fase": "3",
-      "titulo": "Diseño de paracaídas",
-      "estado": "completada",
-      "detalle": "Hexagonal de 36 cm en tela de paraguas, 6 g con hilos."
-    },
-    {
-      "fase": "4",
-      "titulo": "Calibración",
-      "estado": "completada",
-      "detalle": "Vuelo de prueba del 25 de noviembre: Cd del cohete y del paracaídas calibrados con datos reales."
-    },
-    {
-      "fase": "5",
-      "titulo": "Integración",
-      "estado": "completada",
-      "detalle": "Cohete armado y pesado: 49.1 g al despegue."
-    },
-    {
-      "fase": "6",
-      "titulo": "Modelo final",
-      "estado": "completada",
-      "detalle": "MATLAB con arrastre cuadrático, RK4 y Monte Carlo: 61.4 m de apogeo."
-    },
-    {
-      "fase": "L",
-      "titulo": "Lanzamiento",
-      "estado": "completada",
-      "detalle": "Viernes 4 de diciembre de 2026, 8:39 a. m. Altímetro: 63 m, intacto."
-    }
-  ],
-  "pruebas": [
-    {
-      "fecha": "2026-11-13",
-      "titulo": "Vuelo de prueba extra",
-      "detalle": "Motor regalado, sin aletas ni altímetro. Inestable (margen ≈ −6 calibres): se volteó a los 0.3 s y llegó a ~8 m de apogeo. Sirvió para validar el arranque del modelo; no cambia la predicción. Se confirmó que el sistema de hilos y la separación de la ojiva funcionan. El paracaídas provisional se quemó por falta de wadding y cinta de aluminio."
-    },
-    {
-      "fecha": "2026-11-25",
-      "titulo": "Vuelo de prueba de calibración",
-      "detalle": "El altímetro marcó 69 m contra 68.8 m del modelo directo. Eyección a 4.18 s y descenso a ≈ 2.75 m/s. Con este vuelo se calibraron el arrastre del cohete y el del paracaídas. Recuperación completa, sin daños."
-    },
-    {
-      "fecha": "2026-12-04",
-      "titulo": "Lanzamiento final · Misión GAMMA",
-      "detalle": "Viento con ráfagas. El altímetro marcó 63 m contra 61.4 m de MATLAB (error 2.5 %) y 56.8 m de RPL (9.8 %). La eyección llegó 0.47 s tarde por el retardo del motor y el paracaídas abrió invertido, pero el altímetro volvió intacto."
-    }
-  ],
-  "_bitacora_estados_validos": [
-    "completada",
-    "en_curso",
-    "pendiente"
-  ],
   "equipo": [
     {
       "nombre": "Javier Sandoval Dávila",
       "rol": "Líder de equipo",
       "carrera": "Ing. en Tecnologías Computacionales",
-      "foto": null
+      "foto": null,
+      "contribucion": "Landing page, diseño y construcción del paracaídas, organización del equipo, manejo del contexto del proyecto y uso de IA."
     },
     {
       "nombre": "Brian Cázares Molina",
       "rol": "Integrante",
       "carrera": "Ing. en Tecnologías Computacionales",
-      "foto": null
-    },
-    {
-      "nombre": "Jesús Ciau Gómez",
-      "rol": "Integrante",
-      "carrera": "Ing. en Mecatrónica",
-      "foto": null
+      "foto": null,
+      "contribucion": "Resultados del reporte IMRaD, simulaciones en SolidWorks y procesamiento del papel retardante."
     },
     {
       "nombre": "Gabriel Heredia Ibarra",
       "rol": "Integrante",
       "carrera": "Ing. en Física Industrial",
-      "foto": null
+      "foto": null,
+      "contribucion": "Modelos en MATLAB y simulación final del cohete."
+    },
+    {
+      "nombre": "Jesús Ciau Gómez",
+      "rol": "Integrante",
+      "carrera": "Ing. en Mecatrónica",
+      "foto": null,
+      "contribucion": "Modelos en MATLAB y soporte al equipo en pruebas y construcción."
     }
   ],
   "footer": {
     "institucion": "Tec de Monterrey · Campus Sinaloa · 2026"
+  },
+  "colaboracion": "Nos repartimos el trabajo por especialidad: paracaídas y coordinación, simulación en SolidWorks, modelos en MATLAB y reporte. Cada prueba la planeamos juntos, la grabamos y la analizamos antes de tocar el modelo. Las decisiones se tomaron con datos de nuestras propias mediciones.",
+  "socio_formador": {
+    "nombres": [
+      "Optimen",
+      "Clúster Aeroespacial del Bajío"
+    ]
+  },
+  "ruta": [
+    {
+      "paso": "01",
+      "titulo": "Formación del equipo e identidad visual",
+      "fecha": "Octubre 2026",
+      "detalle": "Nombre inspirado en la estrella más cercana al Sol, logo hexagonal y paleta oscura estilo centro de control."
+    },
+    {
+      "paso": "02",
+      "titulo": "Diseño empírico del paracaídas",
+      "fecha": "Octubre–noviembre 2026",
+      "detalle": "De gajos cosidos a una sola pieza; la tela se deshilachaba y cambiamos a tela de paraguas. Prototipo de 40 cm probado en caídas de 15–20 m."
+    },
+    {
+      "paso": "03",
+      "titulo": "Modelación física del descenso",
+      "fecha": "Noviembre 2026",
+      "detalle": "Velocidad terminal con arrastre cuadrático; el Cd del paracaídas (≈ 0.63) se obtuvo del vuelo del 25 de noviembre."
+    },
+    {
+      "paso": "04",
+      "titulo": "Simulaciones aerodinámicas",
+      "fecha": "Noviembre 2026",
+      "detalle": "SolidWorks Flow Simulation para el arrastre, Barrowman y OpenRocket para el centro de presión y el margen de estabilidad."
+    },
+    {
+      "paso": "05",
+      "titulo": "Caracterización experimental del motor",
+      "fecha": "Noviembre 2026",
+      "detalle": "Prueba estática del Estes A10-3T con sensor PASCO a 100 Hz: 1.97 N·s, pico de 13.35 N, quemado de 1.03 s."
+    },
+    {
+      "paso": "06",
+      "titulo": "Diseño y manufactura del cohete",
+      "fecha": "Noviembre 2026",
+      "detalle": "Ojiva, portamotor, portaguía y aletas en SolidWorks, impresas en PLA aéreo. Cohete armado de 49.1 g con motor y altímetro."
+    },
+    {
+      "paso": "07",
+      "titulo": "Simulación y predicción de vuelo",
+      "fecha": "1–3 diciembre 2026",
+      "detalle": "Modelo propio en MATLAB (RK4, Monte Carlo N = 2000) y comparación con RPL: 61.4 m y 56.8 m de apogeo."
+    },
+    {
+      "paso": "08",
+      "titulo": "Lanzamientos y validación experimental",
+      "fecha": "13 nov – 4 dic 2026",
+      "detalle": "Una prueba preliminar, un vuelo de calibración y el lanzamiento final en la ventana GAMMA: 63 m en el altímetro."
+    }
+  ],
+  "manufactura": {
+    "componentes": [
+      {
+        "nombre": "Ojiva elíptica",
+        "detalle": "91 mm, impresa en PLA aéreo. Lleva dentro el altímetro y baja con el paracaídas."
+      },
+      {
+        "nombre": "Tubo",
+        "detalle": "Opalina de 218 mm y Ø 26 mm; une ojiva y portamotor."
+      },
+      {
+        "nombre": "Portamotor",
+        "detalle": "Pieza del profesor con rieles en T; sostiene el motor y recibe las aletas."
+      },
+      {
+        "nombre": "Aletas",
+        "detalle": "4 trapezoidales (36/15 mm de cuerda, 22 mm de envergadura) que se deslizan en los rieles."
+      },
+      {
+        "nombre": "Portaguía",
+        "detalle": "PLA, centrada a 19.5 cm de la punta, a 45° entre aletas."
+      },
+      {
+        "nombre": "Recuperación",
+        "detalle": "Paracaídas hexagonal de 36 cm unido a la ojiva y protector térmico (wadding) de servilleta."
+      }
+    ],
+    "materiales": [
+      {
+        "nombre": "PLA aéreo (LW-PLA)",
+        "detalle": "PLA espumado que pesa cerca de la mitad que el PLA normal. Permitió bajar la masa sin perder rigidez en ojiva, portamotor y aletas."
+      },
+      {
+        "nombre": "Opalina",
+        "detalle": "Cartulina rígida para el tubo del cuerpo."
+      },
+      {
+        "nombre": "Tela de paraguas",
+        "detalle": "No se deshilacha, casi no deja pasar aire y resistió los gases de eyección con el wadding."
+      },
+      {
+        "nombre": "Papel retardante",
+        "detalle": "Procesado por el equipo para proteger el paracaídas del calor de la eyección."
+      }
+    ]
+  },
+  "herramientas": [
+    {
+      "nombre": "SolidWorks",
+      "uso": "Diseño CAD de ojiva, aletas y portaguía; verificar ajustes antes de imprimir."
+    },
+    {
+      "nombre": "SolidWorks Flow Simulation",
+      "uso": "Estimar el arrastre del cohete a la velocidad de vuelo."
+    },
+    {
+      "nombre": "MATLAB",
+      "uso": "Modelo propio del vuelo: RK4, masa variable, arrastre cuadrático calibrado y Monte Carlo para la incertidumbre."
+    },
+    {
+      "nombre": "RPL · Rocket Physics Lab Sinaloa",
+      "uso": "Simulador del curso: segunda predicción independiente, CG, CP y margen de estabilidad."
+    },
+    {
+      "nombre": "PASCO",
+      "uso": "Medir la curva de empuje real del motor en la prueba estática."
+    }
+  ],
+  "campana": {
+    "ventana": {
+      "nombre": "GAMMA",
+      "horario": "8:30–8:40 a. m.",
+      "fecha": "2026-12-04"
+    },
+    "misiones": [
+      {
+        "fecha": "2026-11-13",
+        "nombre": "Prueba preliminar",
+        "resultado": "Sin aletas ni altímetro: inestable, se volteó a los 0.3 s. Validó el arranque del modelo y el sistema de hilos."
+      },
+      {
+        "fecha": "2026-11-25",
+        "nombre": "Vuelo de calibración",
+        "resultado": "69 m en el altímetro contra 68.8 m del modelo directo. Sirvió para calibrar el arrastre del cohete y del paracaídas."
+      },
+      {
+        "fecha": "2026-12-04",
+        "nombre": "Lanzamiento final · ventana GAMMA",
+        "resultado": "63 m en el altímetro contra 61.4 m previstos con MATLAB (error 2.5 %)."
+      }
+    ],
+    "resultado": "El cohete salió recto de la guía (menos de 2° en los primeros 3 m) y con ráfagas se fue inclinando contra el viento. La eyección llegó 0.47 s tarde por el retardo del motor, unos 3.6 m bajo el apogeo, y el paracaídas abrió invertido. Aun así frenó el descenso y la ojiva llegó al suelo sin daños.",
+    "estado_final": "Altímetro intacto con lectura de 63 m. Ojiva, paracaídas, aletas y portamotor recuperados sin daños."
+  },
+  "aprendizajes": {
+    "transicion": "Empezamos probando paracaídas a prueba y error. Terminamos midiendo el motor, calibrando el arrastre y prediciendo el vuelo con su incertidumbre antes de lanzar. La diferencia se vio en el resultado: 1.6 m de error en el apogeo.",
+    "dificultades": [
+      "Solo una prueba estática del motor: la variación entre motores tuvo que salir de datos de la NAR.",
+      "El retardo de eyección real (3.55 s) fue mayor al nominal de 3 s.",
+      "Viento con ráfagas el día del lanzamiento final.",
+      "Un video grabado a mano, sin referencia fija, que terminó antes del aterrizaje."
+    ],
+    "por_area": [
+      {
+        "area": "Física",
+        "texto": "Segunda ley de Newton con masa variable, arrastre cuadrático, velocidad terminal y cómo el arrastre se come cerca del 15 % de la altura ganada tras el apagado."
+      },
+      {
+        "area": "Matemáticas",
+        "texto": "Ecuaciones diferenciales, integración numérica del impulso con la regla del trapecio y propagación de incertidumbre."
+      },
+      {
+        "area": "Computación",
+        "texto": "Runge-Kutta de 4.º orden en MATLAB, Monte Carlo con 2000 corridas, análisis cuadro por cuadro del video y esta landing."
+      }
+    ],
+    "mejoras": [
+      "Probar al menos tres motores del mismo lote para medir la variación de impulso y retardo.",
+      "Grabar con cámara fija en tripié y referencias de altura hasta el aterrizaje.",
+      "Medir el viento y simular la trayectoria en dos dimensiones.",
+      "Validar el despliegue del paracaídas a ~8 m/s y elegir el retardo del motor según lo medido."
+    ],
+    "reflexion": "La precisión no dependió tanto del método numérico como de los datos que le metimos al modelo: calibrar empuje y arrastre con nuestras pruebas redujo el error casi cuatro veces frente a RPL. Al final fue el motor, no el modelo, el que puso el límite de lo que podíamos anticipar."
+  },
+  "documentacion": {
+    "resumen_imrad": "Predijimos el vuelo de un cohete con motor Estes A10-3T a partir de una prueba estática propia, un vuelo de calibración y un modelo 1D en MATLAB con Monte Carlo. El altímetro registró 63 m frente a 61.4 m de MATLAB (2.5 %) y 56.8 m de RPL (9.8 %), ambos dentro del margen de 10 % fijado antes del vuelo. La eyección ocurrió 0.47 s después de lo previsto por la variación del motor, y el descenso no se pudo validar porque el paracaídas abrió invertido.",
+    "reporte_url": null,
+    "referencias": [
+      "NASA Glenn Research Center (s. f.). Beginner's Guide to Rockets.",
+      "National Association of Rocketry. Certificaciones de motores Estes de 13 mm.",
+      "Estes Industries. Ficha técnica del motor A10-3T.",
+      "Chucuan, E. RPL · Rocket Physics Lab Sinaloa (software, GPL-3.0)."
+    ],
+    "agradecimientos": "Al profesor Chucuan, por el reto, el simulador RPL y la impresión de piezas en PLA aéreo; a nuestros socios formadores Optimen y Clúster Aeroespacial del Bajío; y al Tec de Monterrey, Campus Sinaloa, por el espacio y el equipo de laboratorio.",
+    "enlaces": [
+      {
+        "nombre": "Rocket Physics Lab Sinaloa",
+        "url": "https://echucuan.github.io/rpl/"
+      },
+      {
+        "nombre": "Sitio oficial de Rocket Tec Sinaloa 2026",
+        "url": null
+      }
+    ]
+  },
+  "medios": {
+    "_nota": "Rutas relativas a public/ (ej. 'medios/grupal-antes.webp'). null o lista vacía = no se muestra. Videos: URL de YouTube o enlace público.",
+    "grupal_equipo": null,
+    "grupal_antes": null,
+    "grupal_despues": null,
+    "diseno": [],
+    "manufactura": [],
+    "experimentos": [],
+    "lanzamientos": [],
+    "galeria": [],
+    "videos": {
+      "slowmo": null,
+      "vuelo": null
+    }
   }
 }

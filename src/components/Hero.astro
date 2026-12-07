@@ -29,21 +29,27 @@ const tele = hecho && fA.real !== null ? [
 
   <div class="contenedor hero__grid" id="contenido" tabindex="-1">
     <div>
-      <p class="etiqueta">// Misión · Rocket Tec Sinaloa 2026</p>
+      <p class="etiqueta">// 01 · Identidad · Rocket Tec Sinaloa 2026</p>
       <h1 class="titulo" id="titulo-hero">PRÓXIMA <span class="c">CENTAURI</span></h1>
-      <p class="hero__ev">Rocket Tec Sinaloa 2026</p>
+      <p class="hero__slogan">{sitio.slogan}</p>
+      <dl class="hero__id">
+        <div><dt>Cohete</dt><dd>{sitio.cohete_nombre}</dd></div>
+        <div><dt>Reto</dt><dd>{sitio.reto}</dd></div>
+        <div><dt>Institución</dt><dd>{sitio.institucion}</dd></div>
+        <div><dt>Identificación</dt><dd>Grupo {sitio.equipo.grupo} · Equipo {sitio.equipo.numero}</dd></div>
+      </dl>
       <p class="hero__ms">{sitio.mision}</p>
       <p class={`estado ${hecho ? 'estado--ok' : ''}`}>
         <i aria-hidden="true"></i>
         <span>Lanzamiento: <strong>{hecho ? 'Completado' : 'Pendiente'}</strong></span>
         <em>{fecha ?? 'Fecha por confirmar'}</em>
       </p>
-      {lanzamiento.objetivo && <Cuenta objetivo={lanzamiento.objetivo} fecha={fecha} hora={lanzamiento.hora_texto} />}
+      <Cuenta objetivo={lanzamiento.objetivo} fecha={fecha} hora={lanzamiento.hora_texto} completado={hecho} nombre={lanzamiento.nombre} />
     </div>
     <div class="hero__logo hud">
       <span class="hero__coords a" aria-hidden="true">N 24.80 · W 107.39</span>
       <img src={`${import.meta.env.BASE_URL}logo-proxima-centauri.svg`} alt="Logo de Próxima Centauri" width="381" height="440" fetchpriority="high" />
-      <span class="hero__coords b" aria-hidden="true">PC-01 · ARMED</span>
+      <span class="hero__coords b" aria-hidden="true">{sitio.cohete_nombre} · RECUPERADO</span>
     </div>
   </div>
 

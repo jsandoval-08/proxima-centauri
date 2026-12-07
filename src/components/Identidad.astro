@@ -1,0 +1,24 @@
+---
+/* Paleta y tipografía del equipo (valores de src/styles/tokens.css). */
+const colores = [
+  ['Negro Espacial', '#0A0E1C', 'var(--negro-espacial)'],
+  ['Azul Noche', '#141D40', 'var(--azul-noche)'],
+  ['Azul Órbita', '#23346A', 'var(--azul-orbita)'],
+  ['Cian Centauri', '#3FF0E0', 'var(--cian-centauri)'],
+  ['Violeta Nebulosa', '#7B3CFF', 'var(--violeta-nebulosa)'],
+  ['Blanco', '#FFFFFF', 'var(--blanco)'],
+];
+---
+<section class="identidad" aria-label="Paleta y tipografía del equipo">
+  <div class="contenedor identidad__in reveal">
+    <ul class="paleta">
+      {colores.map(([n, hex, v]) => (
+        <li><span class="paleta__m" style={`background:${v}`}></span><span>{n}</span><code>{hex}</code></li>
+      ))}
+    </ul>
+    <div class="tipos">
+      <p><span class="tipos__a">Aa</span><span>Montserrat 900 · títulos</span></p>
+      <p><span class="tipos__b">Aa</span><span>JetBrains Mono · datos y telemetría</span></p>
+    </div>
+  </div>
+</section>

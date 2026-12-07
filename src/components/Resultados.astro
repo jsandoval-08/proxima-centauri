@@ -33,27 +33,50 @@ const cap = [
   { n: 'Error %', v: rA.errPct === null ? null : `${formato(rA.errPct, 1)} %` },
 ];
 const ESC = 20;
+const alt2 = pr.alternativa;
+const errRPL = rA.real === null || !alt2 ? null : Math.abs(alt2.apogeo_m - rA.real) / rA.real * 100;
+const tiles = [
+  { n: 'Apogeo predicho · MATLAB', v: `${formato(pr.apogeo.central, 1)} m` },
+  { n: `Apogeo predicho · ${alt2?.metodo ?? 'RPL'}`, v: alt2 ? `${formato(alt2.apogeo_m, 1)} m` : '—' },
+  { n: 'Apogeo experimental · altímetro', v: rA.real === null ? 'Pendiente' : `${formato(rA.real, 0)} m`, d: true },
+  { n: 'Error porcentual · MATLAB', v: rA.errPct === null ? '—' : `${formato(rA.errPct, 1)} %` },
+  { n: `Error porcentual · ${alt2?.metodo ?? 'RPL'}`, v: errRPL === null ? '—' : `${formato(errRPL, 1)} %` },
+];
+const barras = [
+  { n: 'MATLAB', v: pr.apogeo.central, c: 'b-mat' },
+  ...(alt2 ? [{ n: alt2.metodo, v: alt2.apogeo_m, c: 'b-rpl' }] : []),
+  ...(rA.real !== null ? [{ n: 'Altímetro', v: rA.real, c: 'b-real' }] : []),
+];
+const bMax = Math.ceil(Math.max(...barras.map((b) => b.v)) / 10) * 10 + 10;
 const pos = prom.valor === null ? null : Math.min(prom.valor, ESC) / ESC * 100;
 ---
 <section class="seccion" id="resultados" aria-labelledby="t-res">
   <div class="contenedor">
     <div class="seccion__cab reveal">
-      <p class="etiqueta" style="margin:0">05 / Resultados</p>
+      <p class="etiqueta" style="margin:0">09 / Resultados y capacidad predictiva</p>
       <h2 class="titulo" id="t-res">PREDICCIÓN <span style="color:var(--cian-centauri)">VS. REAL</span></h2>
     </div>
 
     <div class="res">
+      <ul class="tiles reveal">
+        {tiles.map((t) => <li class={`hud ${t.d ? 'tile--real' : ''}`}><p class="etiqueta" style="margin:0 0 10px">{t.n}</p><p class="tile__v">{t.v}</p></li>)}
+      </ul>
+
+      <figure class="barras hud reveal" style="margin:0">
+        <figcaption class="etiqueta" style="margin:0 0 16px">Comparación visual · apogeo (m)</figcaption>
+        <ul>
+          {barras.map((b) => (
+            <li><span class="barras__n">{b.n}</span><span class="barras__p"><span class={`barras__b ${b.c}`} style={`width:${(b.v / bMax) * 100}%`}></span></span><b>{formato(b.v, 1)}</b></li>
+          ))}
+        </ul>
+        <p class="nota" style="margin:12px 0 0">Ambas predicciones quedaron por debajo de la medición. El margen de 10 % que fijamos antes del vuelo se cumplió con los dos métodos.</p>
+      </figure>
+
       <div class="final hud reveal">
         <p class="etiqueta" style="margin:0 0 6px">{pr.etiqueta}</p>
         <p class="nota" style="margin:0 0 20px">{pr.aclaracion}</p>
         <p class="final__ap" style="margin:0">{formato(pr.apogeo.central, 1)}<small>m de apogeo · rango {rango(pr.apogeo, 1)} m</small></p>
         <p class="nota" style="margin:8px 0 18px">Masa al despegue medida: {formato(mision.cohete.masa_despegue_g, 1)} g.</p>
-        {pr.alternativa && (
-          <ul class="esc" style="grid-template-columns:repeat(2,1fr)" aria-label="Predicciones de apogeo por método">
-            <li><span>MATLAB (modelo propio)</span><b>{formato(pr.apogeo.central, 1)} m</b></li>
-            <li><span>{pr.alternativa.metodo} (comparación)</span><b>{formato(pr.alternativa.apogeo_m, 1)} m</b></li>
-          </ul>
-        )}
         <p class="etiqueta" style="margin:24px 0 10px">{hecho ? `Resultado · ${mision.lanzamiento.nombre ?? 'lanzamiento final'}` : 'Captura tras el lanzamiento'}</p>
         <ul class="cap">
           {cap.map((x) => <li><span>{x.n}</span>{x.v === null ? <b class="pend-t">Pendiente</b> : <b>{x.v}</b>}</li>)}
@@ -156,6 +179,21 @@ const pos = prom.valor === null ? null : Math.min(prom.valor, ESC) / ESC * 100;
         <p class="nota" style="margin:0">
           {curva.estimado ? 'La curva predicha es una estimación preliminar y se reemplazará con la salida del modelo final. ' : ''}{hecho ? 'El video del vuelo sigue al cohete sin referencia fija y termina antes del aterrizaje: solo se midieron el arranque, la eyección y el apogeo (altímetro). ' : ''}El impulso varía cerca de {mision.prediccion.tolerancia_motor_pct} % (1σ) entre motores.
         </p>
+      </div>
+      <div class="dos reveal">
+        <div>
+          <h3 class="sub" style="margin-top:0">Comportamiento observado</h3>
+          <p>El arranque coincidió con el modelo dentro de la incertidumbre (velocidad +5 % a 2.8 m de altura). El cohete salió recto y con las ráfagas se inclinó contra el viento. El altímetro marcó 63 m; la eyección ocurrió a 4.58 s, ya en descenso, y el paracaídas abrió invertido pero el altímetro volvió intacto.</p>
+        </div>
+        <div>
+          <h3 class="sub" style="margin-top:0">Discrepancias</h3>
+          <ul class="lista">
+            <li><b>Apogeo (+1.6 m vs MATLAB):</b> cabe en la variación del motor; bastaría un impulso 1.4 % mayor o un gramo menos de masa.</li>
+            <li><b>RPL (−6.2 m):</b> calcula el arrastre solo con la geometría (Cd ≈ 0.63) en vez del calibrado en vuelo.</li>
+            <li><b>Eyección (+0.47 s):</b> el retardo real del motor fue de 3.55 s contra 3 s nominales.</li>
+            <li><b>No medidos:</b> tiempo al apogeo, descenso y tiempo total; el video siguió al cohete sin referencia fija y terminó antes del aterrizaje.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>

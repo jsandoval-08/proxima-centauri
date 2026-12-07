@@ -1,0 +1,17 @@
+---
+/** Video: YouTube embebido (sin cookies) o enlace. v: { url, titulo } o null. */
+const { v, etiqueta } = Astro.props;
+const yt = v?.url?.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)?.[1];
+const base = import.meta.env.BASE_URL;
+const src = v?.url && !/^https?:/.test(v.url) ? `${base}${v.url.replace(/^\//, '')}` : v?.url;
+---
+{v?.url && (
+  <figure class="video hud reveal" style="margin:0">
+    <figcaption class="etiqueta" style="margin:0 0 10px">{etiqueta}</figcaption>
+    {yt
+      ? <div class="video__marco"><iframe src={`https://www.youtube-nocookie.com/embed/${yt}`} title={v.titulo ?? etiqueta} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+      : /\.(mp4|webm)$/i.test(src)
+        ? <div class="video__marco"><video src={src} controls preload="none" playsinline></video></div>
+        : <a class="boton" href={src} target="_blank" rel="noopener">Ver video: {v.titulo ?? etiqueta}</a>}
+  </figure>
+)}

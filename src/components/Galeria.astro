@@ -1,0 +1,21 @@
+---
+/** Galería de imágenes. items: [{ src, alt, pie }] con src relativo a public/. Vacía = no se muestra. */
+const { items = [], titulo } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const ruta = (s) => (/^https?:/.test(s) ? s : `${base}${s.replace(/^\//, '')}`);
+---
+{items.length > 0 && (
+  <div class="galeria-w reveal">
+    {titulo && <p class="etiqueta" style="margin:0 0 12px">{titulo}</p>}
+    <ul class="galeria">
+      {items.map((it) => (
+        <li>
+          <figure>
+            <a href={ruta(it.src)} target="_blank" rel="noopener"><img src={ruta(it.src)} alt={it.alt} loading="lazy" decoding="async" /></a>
+            {it.pie && <figcaption>{it.pie}</figcaption>}
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
