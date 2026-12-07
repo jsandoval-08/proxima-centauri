@@ -378,3 +378,6 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .enlaces a, .boton { display: inline-block; padding: 10px 16px; border: 1px solid var(--cian-centauri); text-decoration: none; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; transition: background .2s, color .2s; }
 .enlaces a:hover, .boton:hover { background: var(--cian-centauri); color: var(--negro-espacial); }
 .refs li { font-size: .82rem; }
+.video__marco--libre { aspect-ratio: auto; }
+.video__marco--libre video { position: static; display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; }
+.foto-g img { max-height: 640px; object-fit: contain; }

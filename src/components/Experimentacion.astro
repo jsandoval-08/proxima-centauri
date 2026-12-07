@@ -4,6 +4,7 @@ import fisica from '../data/fisica.json';
 import SeccionCab from './SeccionCab.astro';
 import Grafica from './Grafica.astro';
 import Galeria from './Galeria.astro';
+import Video from './Video.astro';
 
 const m = mision.cohete.motor;
 const rec = mision.cohete.recuperacion;
@@ -60,8 +61,12 @@ const fmt = (n, d) => n.toLocaleString('es-MX', { minimumFractionDigits: d, maxi
       </div>
     </div>
 
+    <div class="videos">
+      <Video v={mision.medios.videos.paracaidas} etiqueta="Prueba de caída del paracaídas" />
+    </div>
+
     <div class="galerias">
-      <Galeria items={mision.medios.experimentos} titulo="Evidencias: paracaídas, prueba estática, SolidWorks Flow, MATLAB y RPL" />
+      <Galeria items={mision.medios.experimentos} titulo="SolidWorks Flow Simulation" />
     </div>
   </div>
 </section>

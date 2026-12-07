@@ -275,7 +275,7 @@
       "nombre": "Brian Cázares Molina",
       "rol": "Integrante",
       "carrera": "Ing. en Tecnologías Computacionales",
-      "foto": null,
+      "foto": "medios/brian.webp",
       "contribucion": "Resultados del reporte IMRaD, simulaciones en SolidWorks y procesamiento del papel retardante."
     },
     {
@@ -500,17 +500,72 @@
   },
   "medios": {
     "_nota": "Rutas relativas a public/ (ej. 'medios/grupal-antes.webp'). null o lista vacía = no se muestra. Videos: URL de YouTube o enlace público.",
-    "grupal_equipo": null,
-    "grupal_antes": null,
-    "grupal_despues": null,
-    "diseno": [],
+    "grupal_equipo": {
+      "src": "medios/grupal-despues.webp",
+      "alt": "Los cuatro integrantes de Próxima Centauri con bata, gafete, lentes y casco en el campo de lanzamiento",
+      "pie": "Javier, Brian, Gabriel y Jesús después de recuperar el cohete, 4 de diciembre de 2026."
+    },
+    "grupal_antes": {
+      "src": "medios/grupal-antes.webp",
+      "alt": "El equipo con bata, gafete, lentes y casco antes del lanzamiento final"
+    },
+    "grupal_despues": {
+      "src": "medios/grupal-despues.webp",
+      "alt": "El equipo con bata, gafete, lentes y casco después de la recuperación, con el cohete en el pasto"
+    },
+    "diseno": [
+      {
+        "src": "medios/sw-ojiva.webp",
+        "alt": "Render en SolidWorks de la ojiva elíptica con su hombro",
+        "pie": "Ojiva elíptica · SolidWorks"
+      },
+      {
+        "src": "medios/sw-aleta.webp",
+        "alt": "Render en SolidWorks de la aleta trapezoidal con su riel en T",
+        "pie": "Aleta con riel en T · SolidWorks"
+      },
+      {
+        "src": "medios/sw-portamotor.webp",
+        "alt": "Render en SolidWorks del portamotor con cuatro rieles para aletas",
+        "pie": "Portamotor · SolidWorks"
+      },
+      {
+        "src": "medios/sw-paracaidas.webp",
+        "alt": "Modelo en SolidWorks del paracaídas hexagonal con orificio central",
+        "pie": "Paracaídas hexagonal · SolidWorks"
+      }
+    ],
     "manufactura": [],
-    "experimentos": [],
+    "experimentos": [
+      {
+        "src": "medios/flow-modelo.webp",
+        "alt": "Dominio computacional de SolidWorks Flow Simulation alrededor del modelo",
+        "pie": "Dominio y condiciones · SolidWorks Flow Simulation"
+      },
+      {
+        "src": "medios/flow-resultados.webp",
+        "alt": "Tabla de objetivos convergidos de fuerza en SolidWorks Flow Simulation",
+        "pie": "Objetivos de fuerza convergidos · Flow Simulation"
+      }
+    ],
     "lanzamientos": [],
     "galeria": [],
     "videos": {
-      "slowmo": null,
-      "vuelo": null
+      "slowmo": {
+        "url": "medios/despegue-camara-lenta.mp4",
+        "poster": "medios/despegue-camara-lenta.webp",
+        "titulo": "Despegue en cámara lenta · Misión GAMMA"
+      },
+      "vuelo": {
+        "url": "medios/vuelo-completo.mp4",
+        "poster": "medios/vuelo-completo.webp",
+        "titulo": "Vuelo completo · Misión GAMMA"
+      },
+      "paracaidas": {
+        "url": "medios/prueba-paracaidas.mp4",
+        "poster": "medios/prueba-paracaidas.webp",
+        "titulo": "Prueba de caída del paracaídas"
+      }
     }
   }
 }
