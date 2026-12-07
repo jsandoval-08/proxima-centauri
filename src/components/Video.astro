@@ -3,6 +3,7 @@
 const { v, etiqueta } = Astro.props;
 const yt = v?.url?.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)?.[1];
 const base = import.meta.env.BASE_URL;
+const poster = v?.poster ? `${base}${v.poster.replace(/^\//, '')}` : undefined;
 const src = v?.url && !/^https?:/.test(v.url) ? `${base}${v.url.replace(/^\//, '')}` : v?.url;
 ---
 {v?.url && (
@@ -11,7 +12,7 @@ const src = v?.url && !/^https?:/.test(v.url) ? `${base}${v.url.replace(/^\//, '
     {yt
       ? <div class="video__marco"><iframe src={`https://www.youtube-nocookie.com/embed/${yt}`} title={v.titulo ?? etiqueta} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
       : /\.(mp4|webm)$/i.test(src)
-        ? <div class="video__marco"><video src={src} controls preload="none" playsinline></video></div>
+        ? <div class="video__marco video__marco--libre"><video src={src} poster={poster} controls preload="none" playsinline></video></div>
         : <a class="boton" href={src} target="_blank" rel="noopener">Ver video: {v.titulo ?? etiqueta}</a>}
   </figure>
 )}
