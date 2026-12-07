@@ -145,7 +145,7 @@
       "puntos": [
         [
           0,
-          0
+          0.0
         ],
         [
           0.25,
@@ -193,23 +193,23 @@
         ],
         [
           6,
-          55.4
+          54.9
         ],
         [
           8,
-          49.9
+          49.5
         ],
         [
           10,
-          44.4
+          44.1
         ],
         [
           12,
-          38.9
+          38.7
         ],
         [
           14,
-          33.4
+          33.3
         ],
         [
           16,
@@ -217,25 +217,30 @@
         ],
         [
           18,
-          22.3
+          22.5
         ],
         [
           20,
-          16.8
+          17.1
         ],
         [
           22,
-          11.3
+          11.7
         ],
         [
           24,
-          5.8
+          6.3
         ],
         [
-          26.1,
-          0
+          26,
+          0.9
+        ],
+        [
+          26.12,
+          0.6
         ]
-      ]
+      ],
+      "fuente": "MATLAB R2026b · prediccion_vuelo_ProximaCentauri.m"
     },
     "alternativa": {
       "metodo": "RPL",
@@ -556,6 +561,21 @@
         "src": "medios/prueba-estatica.webp",
         "alt": "Gráfica de los datos crudos de la prueba estática: pico de 13.32 N, fin del empuje a 1.03 s y eyección a 4.04 s",
         "pie": "Prueba estática · datos crudos PASCO (Run 5)"
+      },
+      {
+        "src": "medios/matlab-codigo-consola.webp",
+        "alt": "MATLAB R2026b con el script prediccion_vuelo_ProximaCentauri.m y la consola mostrando apogeo de 61.4 m a los 3.72 s",
+        "pie": "MATLAB · script final y resultados en consola"
+      },
+      {
+        "src": "medios/matlab-graficas-ascenso.webp",
+        "alt": "Gráficas de MATLAB de F(t), a(t), v(t) y s(t) de 0 a 5 s con MaxQ, apogeo y separación marcados",
+        "pie": "MATLAB · F, a, v y s en el ascenso (0–5 s)"
+      },
+      {
+        "src": "medios/matlab-graficas-vuelo.webp",
+        "alt": "Gráficas de MATLAB de F(t), a(t), v(t) y s(t) del vuelo completo hasta el aterrizaje",
+        "pie": "MATLAB · F, a, v y s del vuelo completo"
       },
       {
         "src": "medios/flow-modelo.webp",

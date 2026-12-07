@@ -30,7 +30,7 @@ const marcas = [{ x: f.maxq, texto: 'MaxQ' }, { x: f.apogeo, texto: 'Apogeo' }, 
       ))}
     </ol>
 
-    <p class="nota reveal" style="margin:24px 0">Gráficas del modelo final de nuestro cohete ({fmt(mision.cohete.masa_despegue_g, 1)} g, apogeo {fmt(fisica.apogeo, 1)} m). Positivo = hacia arriba. Desde la eyección las curvas describen la ojiva con el paracaídas (23 g).</p>
+    <p class="nota reveal" style="margin:24px 0">Datos exportados de nuestro modelo en MATLAB ({fisica.fuente}; {fmt(mision.cohete.masa_despegue_g, 1)} g, apogeo {fmt(fisica.apogeo, 1)} m). Las figuras originales de MATLAB están en la sección 06. Positivo = hacia arriba. Desde la eyección las curvas describen la ojiva con el paracaídas (23 g).</p>
 
     <div class="graficas4">
       <Grafica id="g-f" titulo="Fuerzas F(t)" desc="Empuje, arrastre y peso sobre el cohete durante los primeros 6 segundos."

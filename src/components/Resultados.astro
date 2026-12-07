@@ -147,7 +147,7 @@ const pos = prom.valor === null ? null : Math.min(prom.valor, ESC) / ESC * 100;
       <div class="graf hud reveal" id="grafica">
         <div class="graf__cab">
           <span class="etiqueta" style="margin:0">Altura vs. tiempo</span>
-          <span class="leyenda"><i></i>Curva predicha{curva.estimado ? ' (estimada)' : ''}</span>
+          <span class="leyenda"><i></i>Curva predicha (MATLAB){curva.estimado ? ' (estimada)' : ''}</span>
           <span class="leyenda"><i class="p"></i>Datos reales</span>
           <span class="leyenda"><i class="v"></i>Apogeo previsto {formato(apo, 1)} m</span>
           {apoReal !== null && <span class="leyenda"><i class="r"></i>Apogeo real {formato(apoReal, 0)} m</span>}
