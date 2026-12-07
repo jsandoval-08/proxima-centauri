@@ -1,0 +1,67 @@
+---
+import mision from '../data/mision.json';
+import fisica from '../data/fisica.json';
+import SeccionCab from './SeccionCab.astro';
+import Grafica from './Grafica.astro';
+import Galeria from './Galeria.astro';
+
+const m = mision.cohete.motor;
+const rec = mision.cohete.recuperacion;
+const fmt = (n, d) => n.toLocaleString('es-MX', { minimumFractionDigits: d, maximumFractionDigits: d });
+---
+<section class="seccion" id="experimentos" aria-labelledby="t-exp">
+  <div class="contenedor">
+    <SeccionCab num="06" etiqueta="Experimentación y simulación" titulo="MEDIR PARA" acento="PREDECIR" id="t-exp" />
+
+    <div class="dos">
+      <article class="hud tarjeta reveal">
+        <p class="etiqueta">Pruebas del paracaídas</p>
+        <h3>Del prototipo al Cd medido</h3>
+        <p>Probamos un prototipo hexagonal de 40 cm en tres caídas de 15–20 m con una ojiva cargada como el altímetro. Con eso construimos el final: {rec.paracaidas.charAt(0).toLowerCase() + rec.paracaidas.slice(1)}, de {fmt(rec.paracaidas_g, 1)} g.</p>
+        <p style="margin-bottom:0">En el vuelo del 25 de noviembre la ojiva bajó a ≈ 2.75 m/s, de donde salió el coeficiente de arrastre del paracaídas: <b>Cd ≈ 0.63</b>, más bajo que el 0.8 que habíamos supuesto.</p>
+      </article>
+      <article class="hud tarjeta reveal">
+        <p class="etiqueta">Prueba estática del motor · {m.modelo}</p>
+        <h3>Curva de empuje real</h3>
+        <p>Medimos el motor con un sensor de fuerza {m.medido_con} a 100 Hz. El impulso se integró con la regla del trapecio.</p>
+        <dl class="dl">
+          <div><dt>Impulso total</dt><dd>{fmt(m.impulso_ns, 2)}<small>N·s</small></dd></div>
+          <div><dt>Empuje pico</dt><dd>{fmt(m.empuje_pico_n, 2)}<small>N</small></dd></div>
+          <div><dt>Tiempo de quemado</dt><dd>{fmt(m.quemado_s, 2)}<small>s</small></dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <div style="margin-top:24px">
+      <Grafica id="g-motor" titulo="Curva experimental empuje–tiempo" desc={`Empuje medido del motor ${m.modelo}: pico de ${m.empuje_pico_n} N a 0.17 s y quemado de ${m.quemado_s} s.`}
+        series={[{ puntos: fisica.curva_motor, clase: 'c1', nombre: 'Empuje medido (PASCO)' }]}
+        xMax={1.1} yMax={14} pasoX={0.1} pasoY={2} yLabel="F (N)">
+        <p class="nota" style="margin:0">El pico inicial da el arranque; la meseta de ≈ 0.9 N sostiene el ascenso hasta el apagado.</p>
+      </Grafica>
+    </div>
+
+    <p class="etiqueta reveal" style="margin:48px 0 16px">Herramientas y para qué sirvió cada una</p>
+    <ul class="herr">
+      {mision.herramientas.map((h) => (
+        <li class="hud tarjeta reveal"><h3>{h.nombre}</h3><p>{h.uso}</p></li>
+      ))}
+    </ul>
+
+    <div class="dos" style="margin-top:32px">
+      <div class="reveal">
+        <h3 class="sub" style="margin-top:0">Modelo en MATLAB</h3>
+        <p>Una sola dimensión, la vertical, integrada con Runge-Kutta de 4.º orden con paso de 1 ms. La masa baja conforme se quema el propelente y el arrastre es cuadrático, calibrado con el vuelo del 25 de noviembre.</p>
+        <pre class="formula" aria-label="m de t por dv/dt igual a T de t menos m de t por g menos un medio rho Cd A v por valor absoluto de v"><code>m(t)·dv/dt = T(t) − m(t)·g − ½·ρ·Cd·A·v·|v|</code></pre>
+      </div>
+      <div class="reveal">
+        <h3 class="sub" style="margin-top:0">Incertidumbre</h3>
+        <p>Corrimos el modelo 2000 veces variando impulso del motor, masa, temperatura, inclinación y calibración. La mayor fuente fue el impulso entre motores (σ ≈ {mision.prediccion.tolerancia_motor_pct} %), que aporta cerca de 6.5 m de incertidumbre al apogeo.</p>
+        <pre class="formula" aria-label="velocidad terminal igual a raíz de 2 m g entre rho Cd A"><code>v_t = √( 2·m·g / (ρ·Cd·A) )</code></pre>
+      </div>
+    </div>
+
+    <div class="galerias">
+      <Galeria items={mision.medios.experimentos} titulo="Evidencias: paracaídas, prueba estática, SolidWorks Flow, MATLAB y RPL" />
+    </div>
+  </div>
+</section>

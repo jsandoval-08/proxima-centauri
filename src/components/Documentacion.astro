@@ -1,0 +1,47 @@
+---
+import mision from '../data/mision.json';
+import SeccionCab from './SeccionCab.astro';
+import Galeria from './Galeria.astro';
+const d = mision.documentacion;
+const base = import.meta.env.BASE_URL;
+const url = d.reporte_url && !/^https?:/.test(d.reporte_url) ? `${base}${d.reporte_url}` : d.reporte_url;
+const enlaces = d.enlaces.filter((e) => e.url);
+---
+<section class="seccion" id="documentacion" aria-labelledby="t-doc">
+  <div class="contenedor">
+    <SeccionCab num="11" etiqueta="Documentación del proyecto" titulo="REPORTE" acento="Y CRÉDITOS" id="t-doc" />
+
+    <div class="dos">
+      <div class="hud tarjeta reveal">
+        <p class="etiqueta">Resumen del reporte científico · IMRaD</p>
+        <p>{d.resumen_imrad}</p>
+        {url && <a class="boton" href={url} target="_blank" rel="noopener">Consultar el reporte final</a>}
+      </div>
+      <div class="reveal">
+        {enlaces.length > 0 && (
+          <>
+            <p class="etiqueta" style="margin:0 0 12px">Enlaces</p>
+            <ul class="enlaces">{enlaces.map((e) => <li><a href={e.url} target="_blank" rel="noopener">{e.nombre}</a></li>)}</ul>
+          </>
+        )}
+        <p class="etiqueta" style="margin:28px 0 12px">Referencias</p>
+        <ul class="lista refs">{d.referencias.map((r) => <li>{r}</li>)}</ul>
+      </div>
+    </div>
+
+    <div class="galerias">
+      <Galeria items={mision.medios.galeria} titulo="Galería" />
+    </div>
+
+    <div class="dos" style="margin-top:40px">
+      <div class="reveal">
+        <p class="etiqueta" style="margin:0 0 12px">Créditos</p>
+        <ul class="lista">{mision.equipo.map((p) => <li><b>{p.nombre}</b> · {p.rol}</li>)}</ul>
+      </div>
+      <div class="reveal">
+        <p class="etiqueta" style="margin:0 0 12px">Agradecimientos</p>
+        <p style="margin:0">{d.agradecimientos}</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+---
+import mision from '../data/mision.json';
+import SeccionCab from './SeccionCab.astro';
+import Galeria from './Galeria.astro';
+import Video from './Video.astro';
+import Cuenta from './Cuenta.astro';
+import { fechaLarga } from '../lib/calculos.js';
+
+const c = mision.campana;
+const med = mision.medios;
+const l = mision.lanzamiento;
+const base = import.meta.env.BASE_URL;
+const fotos = [[med.grupal_antes, 'Foto grupal oficial · antes del lanzamiento'], [med.grupal_despues, 'Foto grupal oficial · después de la recuperación']].filter(([f]) => f);
+---
+<section class="seccion" id="campana" aria-labelledby="t-cam">
+  <div class="contenedor">
+    <SeccionCab num="08" etiqueta="Campaña de lanzamiento" titulo="TRES" acento="MISIONES" id="t-cam" />
+
+    <ol class="misiones">
+      {c.misiones.map((x, i) => (
+        <li class={`hud tarjeta reveal ${i === c.misiones.length - 1 ? 'mision--final' : ''}`}>
+          <p class="etiqueta" style="margin:0 0 6px">{fechaLarga(x.fecha)}</p>
+          <h3>{x.nombre}</h3>
+          <p style="margin:0">{x.resultado}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="dos" style="margin-top:32px">
+      <div class="reveal">
+        <div class="ventana hud tarjeta">
+          <p class="etiqueta">Ventana de lanzamiento</p>
+          <p class="ventana__n">{c.ventana.nombre}</p>
+          <p style="margin:0">{fechaLarga(c.ventana.fecha)} · {c.ventana.horario} · despegue a las {l.hora_texto.split(' ·')[0]}</p>
+          <p class="nota">Condiciones: {l.condiciones?.toLowerCase()}.</p>
+        </div>
+        <Cuenta objetivo={l.objetivo} fecha={fechaLarga(l.fecha)} hora={l.hora_texto} completado={l.estado === 'completado'} nombre={l.nombre} />
+      </div>
+      <div class="reveal">
+        <h3 class="sub" style="margin-top:0">Resultado de la misión</h3>
+        <p>{c.resultado}</p>
+        <h3 class="sub">Estado final del prototipo</h3>
+        <p>{c.estado_final}</p>
+      </div>
+    </div>
+
+    {fotos.length > 0 && (
+      <div class="fotos-of">
+        {fotos.map(([f, t]) => (
+          <figure class="foto-g hud reveal">
+            <img src={`${base}${f.src}`} alt={f.alt} loading="lazy" decoding="async" />
+            <figcaption class="nota">{t}{f.pie ? ` · ${f.pie}` : ''}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+
+    <div class="videos">
+      <Video v={med.videos.slowmo} etiqueta="Despegue en cámara lenta" />
+      <Video v={med.videos.vuelo} etiqueta="Vuelo completo" />
+    </div>
+
+    <div class="galerias">
+      <Galeria items={med.lanzamientos} titulo="Fotografías de los lanzamientos" />
+    </div>
+  </div>
+</section>

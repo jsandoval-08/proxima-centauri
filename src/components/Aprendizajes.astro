@@ -1,0 +1,33 @@
+---
+import mision from '../data/mision.json';
+import SeccionCab from './SeccionCab.astro';
+const a = mision.aprendizajes;
+---
+<section class="seccion" id="aprendizajes" aria-labelledby="t-apr">
+  <div class="contenedor">
+    <SeccionCab num="10" etiqueta="Aprendizajes y conclusiones" titulo="LO QUE" acento="NOS LLEVAMOS" id="t-apr" />
+    <p class="lead reveal" style="max-width:62ch">{a.transicion}</p>
+
+    <div class="cards" style="margin-top:32px">
+      {a.por_area.map((x) => (
+        <article class="hud tarjeta reveal"><p class="etiqueta">{x.area}</p><p style="margin:0">{x.texto}</p></article>
+      ))}
+    </div>
+
+    <div class="dos" style="margin-top:40px">
+      <div class="reveal">
+        <h3 class="sub" style="margin-top:0">Principales dificultades</h3>
+        <ul class="lista">{a.dificultades.map((d) => <li>{d}</li>)}</ul>
+      </div>
+      <div class="reveal">
+        <h3 class="sub" style="margin-top:0">Posibles mejoras</h3>
+        <ul class="lista">{a.mejoras.map((d) => <li>{d}</li>)}</ul>
+      </div>
+    </div>
+
+    <blockquote class="reflexion hud reveal">
+      <p class="etiqueta">Reflexión final del equipo</p>
+      <p>{a.reflexion}</p>
+    </blockquote>
+  </div>
+</section>

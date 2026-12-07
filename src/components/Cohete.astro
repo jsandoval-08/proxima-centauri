@@ -1,6 +1,9 @@
 ---
 import mision from '../data/mision.json';
 import SeccionCab from './SeccionCab.astro';
+import Galeria from './Galeria.astro';
+const man = mision.manufactura;
+const med = mision.medios;
 
 const c = mision.cohete;
 const m = c.motor;
@@ -9,7 +12,7 @@ const fmt = (n, d = 0) => n.toLocaleString('es-MX', { minimumFractionDigits: d, 
 const dims = [
   { n: 'Largo con motor', v: c.largo_cm, d: 1, u: 'cm', pre: '~' },
   { n: 'Diámetro', v: c.diametro_mm, d: 0, u: 'mm', pre: 'Ø ' },
-  { n: 'Masa al despegue', v: c.masa_despegue_g, d: 1, u: 'g', pre: '~' },
+  { n: 'Masa al despegue', v: c.masa_despegue_g, d: 1, u: 'g', pre: c.masa_medida ? '' : '~' },
 ];
 const e = c.estabilidad;
 const al = c.aletas;
@@ -26,7 +29,7 @@ const px = 480 / L;
 ---
 <section class="seccion" id="cohete" aria-labelledby="t-cohete">
   <div class="contenedor">
-    <SeccionCab num="03" etiqueta="El cohete" titulo="FICHA" acento="TÉCNICA" id="t-cohete" />
+    <SeccionCab num="05" etiqueta="Diseño y manufactura" titulo={mision.sitio.cohete_nombre} acento="FICHA TÉCNICA" id="t-cohete" />
 
     <figure class="esquema hud reveal" style="margin:0 0 24px">
       <svg viewBox="0 0 580 150" role="img" aria-labelledby="e-t e-d">
@@ -70,17 +73,12 @@ const px = 480 / L;
         <p class="etiqueta">Estabilidad</p>
         <dl class="dl">
           <div><dt>CG desde la punta</dt><dd><span>≈ {fmt(e.cg_cm, 1)}</span><small>cm</small></dd></div>
-          <div><dt>CP desde la punta</dt><dd><span>≈ {fmt(e.cp_min_cm, 1)}–{fmt(e.cp_max_cm, 1)}</span><small>cm</small></dd></div>
+          <div><dt>CP desde la punta</dt><dd><span>≈ {e.cp_min_cm === e.cp_max_cm ? fmt(e.cp_min_cm, 1) : `${fmt(e.cp_min_cm, 1)}–${fmt(e.cp_max_cm, 1)}`}</span><small>cm</small></dd></div>
           <div><dt>Margen de estabilidad</dt><dd><span>≈ {fmt(e.margen_calibres, 1)}</span><small>calibres</small></dd></div>
         </dl>
-        <p class="nota">Meta del profesor: ~{e.meta_calibres} calibres.</p>
+        <p class="nota">Calculado con {e.fuente ?? 'Barrowman'}. Meta del profesor: ~{e.meta_calibres} calibres.</p>
       </article>
 
-      <article class="hud tarjeta reveal">
-        <p class="etiqueta">Aletas · diseño {al.version}</p>
-        <h3>{al.cantidad} aletas {al.forma}</h3>
-        <p>Hoja de {al.hoja_mm.join(' / ')} mm. Todo el cohete se reimprime en {al.material}.</p>
-      </article>
 
       <article class="hud tarjeta reveal">
         <p class="etiqueta">Altímetro</p>
@@ -91,9 +89,29 @@ const px = 480 / L;
       <article class="hud tarjeta reveal">
         <p class="etiqueta">Recuperación</p>
         <h3>Solo baja la ojiva</h3>
-        <p>La ojiva con el altímetro desciende en un paracaídas {c.recuperacion.paracaidas.toLowerCase()}. El cuerpo cae libre.</p>
+        <p>La ojiva con el altímetro desciende en un paracaídas {c.recuperacion.paracaidas.charAt(0).toLowerCase() + c.recuperacion.paracaidas.slice(1)}. El cuerpo cae libre.</p>
         <p class="nota">{c.recuperacion.paracaidas_estado}.</p>
       </article>
+    </div>
+
+    <div class="dos" style="margin-top:48px">
+      <div class="reveal">
+        <p class="etiqueta" style="margin:0 0 16px">Componentes</p>
+        <dl class="comp">
+          {man.componentes.map((c) => <div><dt>{c.nombre}</dt><dd>{c.detalle}</dd></div>)}
+        </dl>
+      </div>
+      <div class="reveal">
+        <p class="etiqueta" style="margin:0 0 16px">Materiales</p>
+        <dl class="comp">
+          {man.materiales.map((c) => <div><dt>{c.nombre}</dt><dd>{c.detalle}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+
+    <div class="galerias">
+      <Galeria items={med.diseno} titulo="Diseño en RPL y SolidWorks" />
+      <Galeria items={med.manufactura} titulo="Impresión 3D, ensamble y cohete terminado" />
     </div>
   </div>
 </section>

@@ -1,13 +1,19 @@
 ---
 import mision from '../data/mision.json';
-import { fechaLarga, rango } from '../lib/calculos.js';
+import { fechaLarga, rango, filas } from '../lib/calculos.js';
 import Cuenta from './Cuenta.astro';
 
 const { lanzamiento, prediccion, cohete, sitio } = mision;
 const hecho = lanzamiento.estado === 'completado';
 const fecha = fechaLarga(lanzamiento.fecha);
 
-const tele = [
+const fA = filas(mision).find((f) => f.id === 'apogeo');
+const tele = hecho && fA.real !== null ? [
+  { n: 'Apogeo real', v: fA.real, d: 0, u: 'm', r: `Altímetro ${mision.real.altimetro ?? ''}`.trim() },
+  { n: 'Apogeo previsto', v: prediccion.apogeo.central, d: 1, u: 'm', r: 'Modelo MATLAB' },
+  { n: 'Error del apogeo', v: fA.errPct, d: 1, u: '%', r: `${fA.errAbs.toLocaleString('es-MX', { maximumFractionDigits: 1 })} m de diferencia` },
+  { n: 'Masa al despegue', v: cohete.masa_despegue_g, d: 1, u: 'g', r: 'Medida en báscula' },
+] : [
   { n: 'Apogeo previsto', v: prediccion.apogeo.central, d: 0, u: 'm', r: `Rango ${rango(prediccion.apogeo, 0)} m` },
   { n: 'Tiempo al apogeo', v: prediccion.tiempo_apogeo.central, d: 2, u: 's', r: `Rango ${rango(prediccion.tiempo_apogeo, 1)} s` },
   { n: 'Eyección', v: prediccion.tiempo_eyeccion.central, d: 1, u: 's', r: 'Medida con el motor' },
@@ -23,21 +29,27 @@ const tele = [
 
   <div class="contenedor hero__grid" id="contenido" tabindex="-1">
     <div>
-      <p class="etiqueta">// Misión · Rocket Tec Sinaloa 2026</p>
+      <p class="etiqueta">// 01 · Identidad · Rocket Tec Sinaloa 2026</p>
       <h1 class="titulo" id="titulo-hero">PRÓXIMA <span class="c">CENTAURI</span></h1>
-      <p class="hero__ev">Rocket Tec Sinaloa 2026</p>
+      <p class="hero__slogan">{sitio.slogan}</p>
+      <dl class="hero__id">
+        <div><dt>Cohete</dt><dd>{sitio.cohete_nombre}</dd></div>
+        <div><dt>Reto</dt><dd>{sitio.reto}</dd></div>
+        <div><dt>Institución</dt><dd>{sitio.institucion}</dd></div>
+        <div><dt>Identificación</dt><dd>Grupo {sitio.equipo.grupo} · Equipo {sitio.equipo.numero}</dd></div>
+      </dl>
       <p class="hero__ms">{sitio.mision}</p>
       <p class={`estado ${hecho ? 'estado--ok' : ''}`}>
         <i aria-hidden="true"></i>
         <span>Lanzamiento: <strong>{hecho ? 'Completado' : 'Pendiente'}</strong></span>
         <em>{fecha ?? 'Fecha por confirmar'}</em>
       </p>
-      {lanzamiento.objetivo && <Cuenta objetivo={lanzamiento.objetivo} fecha={fecha} hora={lanzamiento.hora_texto} />}
+      <Cuenta objetivo={lanzamiento.objetivo} fecha={fecha} hora={lanzamiento.hora_texto} completado={hecho} nombre={lanzamiento.nombre} />
     </div>
     <div class="hero__logo hud">
       <span class="hero__coords a" aria-hidden="true">N 24.80 · W 107.39</span>
       <img src={`${import.meta.env.BASE_URL}logo-proxima-centauri.svg`} alt="Logo de Próxima Centauri" width="381" height="440" fetchpriority="high" />
-      <span class="hero__coords b" aria-hidden="true">PC-01 · ARMED</span>
+      <span class="hero__coords b" aria-hidden="true">{sitio.cohete_nombre} · RECUPERADO</span>
     </div>
   </div>
 

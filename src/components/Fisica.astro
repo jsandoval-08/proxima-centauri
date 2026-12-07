@@ -1,0 +1,52 @@
+---
+import fisica from '../data/fisica.json';
+import mision from '../data/mision.json';
+import SeccionCab from './SeccionCab.astro';
+import Grafica from './Grafica.astro';
+
+const f = fisica.fases;
+const fmt = (n, d = 2) => n.toLocaleString('es-MX', { minimumFractionDigits: d, maximumFractionDigits: d });
+const ejReal = mision.real.tiempo_eyeccion;
+const fases = [
+  { n: 'I', t: 'Despegue – MaxQ', r: `0 – ${fmt(f.maxq)} s`, d: `El motor empuja con un pico de ${fmt(mision.cohete.motor.empuje_pico_n)} N. Termina cerca del apagado, cuando la velocidad y la presión dinámica son máximas (≈ ${fmt(fisica.vmax, 1)} m/s).`, fz: 'Empuje, peso y arrastre' },
+  { n: 'II', t: 'MaxQ – Apogeo', r: `${fmt(f.maxq)} – ${fmt(f.apogeo)} s`, d: `Sin empuje, el peso y el arrastre frenan al cohete hasta detenerlo a ${fmt(fisica.apogeo, 1)} m.`, fz: 'Peso y arrastre (ambos hacia abajo)' },
+  { n: 'III', t: 'Apogeo – Separación', r: `${fmt(f.apogeo)} – ${fmt(f.eyeccion)} s (real: ${fmt(ejReal)} s)`, d: `El cohete empieza a caer hasta que la carga de eyección separa la ojiva. En el vuelo real la eyección llegó tarde y la caída duró más.`, fz: 'Peso; arrastre ahora hacia arriba' },
+  { n: 'IV', t: 'Recuperación', r: `${fmt(f.eyeccion)} – ≈ ${fmt(f.aterrizaje, 0)} s`, d: 'La ojiva con el altímetro baja en paracaídas a velocidad terminal de ≈ 2.7 m/s. En el vuelo real el paracaídas abrió invertido y esta fase no se pudo medir.', fz: 'Peso y arrastre del paracaídas en equilibrio' },
+];
+const marcas = [{ x: f.maxq, texto: 'MaxQ' }, { x: f.apogeo, texto: 'Apogeo' }, { x: f.eyeccion, texto: 'Eyección' }];
+---
+<section class="seccion" id="fisica" aria-labelledby="t-fis">
+  <div class="contenedor">
+    <SeccionCab num="07" etiqueta="La física del vuelo" titulo="CUATRO" acento="FASES" id="t-fis" />
+
+    <ol class="fases4">
+      {fases.map((x) => (
+        <li class="hud tarjeta reveal">
+          <p class="etiqueta" style="margin:0 0 6px">Fase {x.n} · {x.r}</p>
+          <h3>{x.t}</h3>
+          <p>{x.d}</p>
+          <p class="nota" style="margin:0"><b>Fuerzas:</b> {x.fz}</p>
+        </li>
+      ))}
+    </ol>
+
+    <p class="nota reveal" style="margin:24px 0">Gráficas del modelo final de nuestro cohete ({fmt(mision.cohete.masa_despegue_g, 1)} g, apogeo {fmt(fisica.apogeo, 1)} m). Positivo = hacia arriba. Desde la eyección las curvas describen la ojiva con el paracaídas (23 g).</p>
+
+    <div class="graficas4">
+      <Grafica id="g-f" titulo="Fuerzas F(t)" desc="Empuje, arrastre y peso sobre el cohete durante los primeros 6 segundos."
+        series={[{ puntos: fisica.empuje, clase: 'c1', nombre: 'Empuje' }, { puntos: fisica.arrastre, clase: 'c2', nombre: 'Arrastre' }, { puntos: fisica.peso, clase: 'c3', nombre: 'Peso' }]}
+        xMax={6} yMin={-1} yMax={3} pasoY={0.5} yLabel="F (N)" marcas={marcas}>
+        <p class="nota" style="margin:0">Escala ampliada para ver arrastre y peso: el pico de empuje ({fmt(mision.cohete.motor.empuje_pico_n)} N a 0.17 s) sale de la gráfica; se ve completo en la curva del motor (sección 06).</p>
+      </Grafica>
+      <Grafica id="g-a" titulo="Aceleración a(t)" desc={`Aceleración del cohete; máximo de ${fisica.amax} m/s² en el pico de empuje.`}
+        series={[{ puntos: fisica.aceleracion, clase: 'c1', nombre: 'a(t)' }]}
+        xMax={6} yMin={-40} yMax={280} pasoY={40} yLabel="a (m/s²)" marcas={marcas} />
+      <Grafica id="g-v" titulo="Velocidad v(t)" desc={`Velocidad máxima de ${fisica.vmax} m/s; en el descenso la ojiva baja a velocidad terminal de 2.7 m/s.`}
+        series={[{ puntos: fisica.velocidad, clase: 'c1', nombre: 'v(t)' }]}
+        xMax={28} yMin={-10} yMax={35} pasoY={5} yLabel="v (m/s)" marcas={marcas} />
+      <Grafica id="g-s" titulo="Posición s(t)" desc={`Altura contra tiempo; apogeo de ${fisica.apogeo} m.`}
+        series={[{ puntos: fisica.posicion, clase: 'c1', nombre: 's(t)' }]}
+        xMax={28} yMax={70} pasoY={10} yLabel="s (m)" marcas={marcas} />
+    </div>
+  </div>
+</section>

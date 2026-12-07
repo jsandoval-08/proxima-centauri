@@ -1,0 +1,21 @@
+---
+import mision from '../data/mision.json';
+import SeccionCab from './SeccionCab.astro';
+---
+<section class="seccion" id="ruta" aria-labelledby="t-ruta">
+  <div class="contenedor">
+    <SeccionCab num="04" etiqueta="Nuestra ruta de ingeniería" titulo="DE LA IDEA" acento="AL VUELO" id="t-ruta" />
+    <ol class="linea">
+      {mision.ruta.map((f) => (
+        <li class="fase fase--completada reveal">
+          <span class="fase__nodo" aria-hidden="true"></span>
+          <div class="hud tarjeta fase__c">
+            <p class="etiqueta" style="margin:0 0 6px">Paso {f.paso} · {f.fecha}</p>
+            <h3>{f.titulo}</h3>
+            <p>{f.detalle}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
