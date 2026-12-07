@@ -170,7 +170,7 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .menu nav a:hover { color: var(--cian-centauri); background: var(--azul-noche); }
 .nav { display: none; }
 .sys { display: none; }
-@media (min-width: 1240px) { .nav { display: flex; } .menu { display: none; } .sys { display: block; } }
+@media (min-width: 1400px) { .nav { display: flex; } .menu { display: none; } .sys { display: block; } }
 
 /* Bloques de texto y tarjetas */
 .lead { font-size: 1.15rem; margin-top: 0; }
@@ -348,7 +348,7 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .ventana__n { font-family: var(--font-titulo); font-weight: 900; font-size: clamp(2.4rem, 9vw, 3.6rem); line-height: 1; margin: 0 0 8px; color: var(--cian-centauri); letter-spacing: .04em; }
 .cuenta--fin .cuenta__fin { margin-top: 8px; font-size: clamp(1.1rem, 5vw, 1.6rem); }
 .fotos-of { display: grid; gap: 24px; margin-top: 40px; }
-@media (min-width: 900px) { .fotos-of { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .fotos-of { grid-template-columns: repeat(3, 1fr); align-items: start; } }
 .videos { display: grid; gap: 24px; margin-top: 32px; }
 .videos:empty { display: none; }
 @media (min-width: 900px) { .videos { grid-template-columns: 1fr 1fr; } }
