@@ -268,7 +268,7 @@
       "nombre": "Javier Sandoval Dávila",
       "rol": "Líder de equipo",
       "carrera": "Ing. en Tecnologías Computacionales",
-      "foto": null,
+      "foto": "medios/javier.webp",
       "contribucion": "Landing page, diseño y construcción del paracaídas, organización del equipo, manejo del contexto del proyecto y uso de IA."
     },
     {
@@ -282,14 +282,14 @@
       "nombre": "Gabriel Heredia Ibarra",
       "rol": "Integrante",
       "carrera": "Ing. en Física Industrial",
-      "foto": null,
+      "foto": "medios/gabriel.webp",
       "contribucion": "Modelos en MATLAB y simulación final del cohete."
     },
     {
       "nombre": "Jesús Ciau Gómez",
       "rol": "Integrante",
       "carrera": "Ing. en Mecatrónica",
-      "foto": null,
+      "foto": "medios/jesus.webp",
       "contribucion": "Modelos en MATLAB y soporte al equipo en pruebas y construcción."
     }
   ],
@@ -494,7 +494,7 @@
       },
       {
         "nombre": "Sitio oficial de Rocket Tec Sinaloa 2026",
-        "url": null
+        "url": "https://echucuan.github.io/rocketTecSinaloa2026/index.html"
       }
     ]
   },
