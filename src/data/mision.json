@@ -6,7 +6,7 @@
     "url": "https://dominio-por-confirmar.example",
     "equipo": {
       "numero": "03",
-      "grupo": "3"
+      "grupo": "503"
     },
     "mision": "Predecir el vuelo con la mayor precisión posible y recuperar el altímetro intacto.",
     "cohete_nombre": "PC-01",
@@ -28,7 +28,7 @@
   },
   "cohete": {
     "largo_cm": 34.5,
-    "diametro_mm": 26,
+    "diametro_mm": 28,
     "masa_despegue_g": 49.1,
     "masa_rango_g": {
       "min": 49.1,
@@ -366,7 +366,7 @@
       },
       {
         "nombre": "Tubo",
-        "detalle": "Opalina de 218 mm y Ø 26 mm; une ojiva y portamotor."
+        "detalle": "Opalina de 218 mm y Ø 28 mm; une ojiva y portamotor."
       },
       {
         "nombre": "Portamotor",
@@ -374,7 +374,7 @@
       },
       {
         "nombre": "Aletas",
-        "detalle": "4 trapezoidales (36/15 mm de cuerda, 22 mm de envergadura) que se deslizan en los rieles."
+        "detalle": "4 trapezoidales (36/15 mm de cuerda, 25 mm de envergadura) que se deslizan en los rieles."
       },
       {
         "nombre": "Portaguía",
