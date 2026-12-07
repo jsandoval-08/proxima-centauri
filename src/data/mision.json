@@ -515,6 +515,11 @@
     },
     "diseno": [
       {
+        "src": "medios/stl-cohete.webp",
+        "alt": "Modelo 3D del cohete PC-01 completo con ojiva, tubo, portaguía, portamotor y cuatro aletas",
+        "pie": "PC-01 completo · modelo final (STL, 344 mm)"
+      },
+      {
         "src": "medios/sw-ojiva.webp",
         "alt": "Render en SolidWorks de la ojiva elíptica con su hombro",
         "pie": "Ojiva elíptica · SolidWorks"
@@ -533,10 +538,25 @@
         "src": "medios/sw-paracaidas.webp",
         "alt": "Modelo en SolidWorks del paracaídas hexagonal con orificio central",
         "pie": "Paracaídas hexagonal · SolidWorks"
+      },
+      {
+        "src": "medios/stl-ojiva.webp",
+        "alt": "Modelo 3D de la ojiva elíptica final con su hombro y orificios",
+        "pie": "Ojiva final para impresión · STL"
+      },
+      {
+        "src": "medios/stl-aleta.webp",
+        "alt": "Modelo 3D de la aleta final con su riel",
+        "pie": "Aleta final para impresión · STL"
       }
     ],
     "manufactura": [],
     "experimentos": [
+      {
+        "src": "medios/prueba-estatica.webp",
+        "alt": "Gráfica de los datos crudos de la prueba estática: pico de 13.32 N, fin del empuje a 1.03 s y eyección a 4.04 s",
+        "pie": "Prueba estática · datos crudos PASCO (Run 5)"
+      },
       {
         "src": "medios/flow-modelo.webp",
         "alt": "Dominio computacional de SolidWorks Flow Simulation alrededor del modelo",
